@@ -2,9 +2,118 @@
 
 # rriSwitcher
 
-Gestionnaire de comptes pour **Windows x64**, basé sur le moteur libre [TcNo Account Switcher](https://github.com/TCNOco/TcNo-Acc-Switcher). L’application s’appelait auparavant **Relais**.
+[English](#english) · [Français](#français)
+
+## English
+
+rriSwitcher is a portable account switcher for **Windows x64**, based on [TcNo Account Switcher](https://github.com/TCNOco/TcNo-Acc-Switcher). Select a platform and click **Use** next to the account you want.
+
+### Download and run
+
+1. Download **rriSwitcher.exe** from **Assets** on the [releases page](https://github.com/rri999/rriSwitcher/releases). This is the only file you need.
+2. Move it to the folder where you want to keep it and double-click it.
+3. On first launch the app opens in English. Follow the walkthrough or select **Skip**. You can replay it or change the language under **Settings → General**.
+
+<details>
+<summary>Optional · Verify your download with SHA256SUMS.txt</summary>
+
+Open PowerShell in the folder containing the executable and run:
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\rriSwitcher.exe
+```
+
+Compare the result with the entry for your executable in the same release’s `SHA256SUMS.txt`. The two values should match.
+
+</details>
+
+### Add and switch accounts
+
+| Platform | How to add your accounts |
+| --- | --- |
+| Epic Games Classic | Sign in with **Remember me** enabled, select Classic in rriSwitcher and save the profile. |
+| Epic Games Preview | Select Preview, sign in through that launcher and confirm the detected account. |
+| Steam | Accounts remembered by the Steam client appear automatically. |
+| Riot Games | Sign in to Riot Client, then save the current session from the Riot Games page. |
+
+Before saving an Epic or Riot session, check the platform and account name shown. Refresh the session for a recognized account. If the launcher only provides an ID for a new profile, check which account is open and enter its name. You can cancel a switch until rriSwitcher starts writing the session. If the launcher has already closed, it may stay closed.
+
+### Epic Games launcher editions
+
+Classic and Preview share an account list. Each session belongs to the edition that saved it. If you have saved the same account in both, the row shows the selected edition. rriSwitcher remembers your selection. Accounts carried over from version 3.6 are listed under Preview.
+
+To save a Classic session, close Preview if it is running, sign in to Classic with **Remember me** enabled and save the account in rriSwitcher. For a custom launcher location, select its executable under **Settings → Launchers** from that edition’s page. Classic uses the **Epic Games (Legacy)** profile from TcNo 4.0.9.
+
+![Epic Games account list](docs/epic-comptes.png)
+
+### Customize and find accounts
+
+Click a portrait to change the picture, background gradient, notes and tags. You can restore the default portrait. Click a tag to filter that platform’s list or edit the tag color. Search covers names, notes, launchers and tags. Returning from a profile restores your place in the list.
+
+### Moving from Relais
+
+Quit Relais from the system tray if needed, then run **rriSwitcher.exe**. It uses the existing data folder for your accounts and preferences. Update any pinned shortcut that still opens the old executable.
+
+### System tray, storage and appearance
+
+Tray mode is enabled by default. Closing the window keeps the app near the Windows clock. Choose **Quit** from the tray icon to exit, or disable tray mode under **Settings → General** to exit when you close the window. With Windows startup enabled, rriSwitcher starts hidden if tray mode is on and opens a window otherwise.
+
+**Settings → General** shows local data and graphics cache sizes. Clearing the cache may leave files currently in use. **Appearance** offers four themes and a reduced-motion option.
+
+![rriSwitcher settings](docs/reglages.png)
+
+### Back up and restore
+
+Under **Settings → General**, you can export Epic Games Classic, Epic Games Preview and Riot sessions, together with your notes, tags, account appearance and preferences. For Steam, rriSwitcher exports notes and appearance only. Steam manages its own sessions.
+
+Enter a password before exporting to encrypt the backup with AES-256-GCM and PBKDF2-SHA256 (600,000 iterations). An export without a password contains readable session data. Keep it private. When importing an encrypted backup, enter its password. Before restoring, rriSwitcher copies the current state to `Backups` and keeps the latest five copies. Backups from earlier versions can also be imported.
+
+Weekly automatic backup keeps the latest five copies in `Backups/Auto`. These copies are unencrypted. Automatic backups are skipped while storage is locked or encrypted.
+
+### Security and support
+
+- Enable switch confirmation to review the change before the launcher closes.
+- Automatic locking can lock storage after five minutes to one hour of inactivity. Set a storage password in the engine to use it.
+- Copy the support log to share recent activity with account names and IDs replaced by aliases.
+
+### Troubleshooting
+
+| Issue | What to do |
+| --- | --- |
+| Launcher missing | Open **Settings → Launchers** from its platform page and select its executable. |
+| Epic account appears under the other edition | Check the edition shown on the account row and switch button. |
+| Session expired | Sign in to that account in the launcher again, then reconnect it in rriSwitcher. |
+| Update fails | Quit rriSwitcher, download the executable from Releases and place it in a folder your Windows account can write to. |
+| No release available | Build from source using the instructions below. |
+
+### Build and license
+
+Install the Go version listed in [go.mod](go.mod), then run **Build.cmd** from the repository root. It bundles the sources and builds **rriSwitcher.exe**. You can export the sources for your running version under **Settings → About**. rriSwitcher is licensed under the [GPL](LICENSE).
+
+## Français
+
+Gestionnaire de comptes pour **Windows x64**, basé sur le moteur libre [TcNo Account Switcher](https://github.com/TCNOco/TcNo-Acc-Switcher).
 
 [Téléchargements](https://github.com/rri999/rriSwitcher/releases) · [Code source](https://github.com/rri999/rriSwitcher) · [Licence GPL](LICENSE)
+
+## Télécharger et lancer rriSwitcher
+
+1. Depuis la [page des versions](https://github.com/rri999/rriSwitcher/releases), téléchargez **rriSwitcher.exe** dans la rubrique **Assets** de la version souhaitée. Ce seul fichier suffit.
+2. Placez-le dans le dossier où vous souhaitez le garder, puis double-cliquez dessus. L’application est portable.
+3. Au premier lancement, l’application s’ouvre en anglais. Pour passer au français, choisissez **Français** dans **Settings → General → Language**. Suivez le tutoriel ou cliquez sur **Passer**. Vous pourrez le retrouver dans **Réglages → Général**.
+
+<details>
+<summary>Facultatif · Vérifier le téléchargement avec SHA256SUMS.txt</summary>
+
+Ce fichier texte contient l’empreinte de l’exécutable publié. Pour vérifier votre copie, ouvrez PowerShell dans le dossier qui contient l’exécutable et lancez cette commande.
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\rriSwitcher.exe
+```
+
+Comparez la valeur affichée avec celle de `rriSwitcher.exe` dans le fichier `SHA256SUMS.txt` de la même version. Les deux empreintes doivent être identiques.
+
+</details>
 
 | Plateforme | Comment retrouver ses comptes |
 | --- | --- |
@@ -15,18 +124,13 @@ Gestionnaire de comptes pour **Windows x64**, basé sur le moteur libre [TcNo Ac
 
 rriSwitcher regroupe vos comptes Epic Games, Steam et Riot Games. Choisissez une plateforme, puis **Utiliser** à côté du compte souhaité.
 
-## Installer
-
-1. Dans **Releases** sur le dépôt de rriSwitcher, téléchargez **rriSwitcher.exe** et **SHA256SUMS.txt** de la même version.
-2. Dans le dossier de téléchargement, ouvrez PowerShell et exécutez `Get-FileHash -Algorithm SHA256 .\rriSwitcher.exe`. Comparez les 64 caractères au SHA-256 indiqué sur la page de la version.
-3. Placez **rriSwitcher.exe** dans un dossier durable et ouvrez-le. Pour une version non signée, Windows peut signaler un éditeur inconnu. Vérifiez le dépôt et l’empreinte avant de décider de l’exécuter.
-4. Suivez le tutoriel ou cliquez sur **Passer**. Il reste accessible dans **Réglages → Général**.
-
 ## Compatibilité Epic Games
 
 Sur la page **Epic Games**, choisissez **Classique** ou **Aperçu**. rriSwitcher mémorise ce choix et affiche une liste commune. Chaque session reste associée à son édition. Pour un compte enregistré dans les deux éditions, la ligne correspond à l’édition sélectionnée. Sur une installation existante, les comptes de la version 3.6 restent sous **Aperçu**.
 
 Pour le lanceur classique, fermez l’autre édition si elle est ouverte, connectez-vous dans le client classique avec **Se souvenir de moi**, puis cliquez sur **Enregistrer** dans rriSwitcher. Saisissez un nom si le client fournit uniquement un identifiant. Si le client est installé ailleurs, ouvrez **Réglages → Lanceurs** depuis la page de l’édition concernée pour sélectionner son exécutable. Le mode classique reprend le profil **Epic Games (Legacy)** du moteur TcNo 4.0.9.
+
+![Liste des comptes Epic Games dans rriSwitcher](docs/epic-comptes.png)
 
 ## Premier compte
 
@@ -52,6 +156,8 @@ Dans **Réglages → Général**, le mode tray est activé par défaut. La croix
 
 **Réglages → Général** indique la taille du dossier local et du cache graphique. Les fichiers de cache en cours d’utilisation peuvent rester sur le disque. **Apparence** propose quatre thèmes et une option pour réduire les animations.
 
+![Fenêtre des réglages de rriSwitcher](docs/reglages.png)
+
 ## Sauvegarde et restauration
 
 **Réglages → Général → Sauvegarde et restauration** exporte les sessions Epic Games, Epic Classique et Riot Games, ainsi que les notes, étiquettes, apparences et préférences (pour Steam, seules les notes et apparences de rriSwitcher sont incluses : ses sessions restent dans le client Steam). Saisissez un mot de passe avant d’exporter pour chiffrer le fichier (AES-256-GCM, clé dérivée par PBKDF2-SHA256, 600 000 itérations). Sans mot de passe, le fichier contient vos sessions en clair : gardez-le en lieu sûr. À l’import, rriSwitcher demande le mot de passe d’une sauvegarde chiffrée et fait d’abord une copie de l’état actuel (les cinq dernières sont conservées dans le dossier `Backups`). Les sauvegardes des versions précédentes restent lisibles.
@@ -76,26 +182,8 @@ Dans **Réglages → Général**, le mode tray est activé par défaut. La croix
 
 ## Compiler sur Windows
 
-Installez la version de Go indiquée dans [go.mod](go.mod). Depuis la racine du dépôt, lancez **Build.cmd**. Le script crée l’archive des sources embarquées puis produit **rriSwitcher.exe**.
+Installez la version de Go indiquée dans [go.mod](go.mod), puis ouvrez **Build.cmd** à la racine du dépôt. Le script génère les sources embarquées et compile **rriSwitcher.exe**.
 
-```powershell
-go run ./cmd/sourcebundle
-go test -tags production ./...
-go build -trimpath -tags production -ldflags "-s -w -H=windowsgui" -o rriSwitcher.exe ./cmd/relais
-```
+## Sources et licence
 
-## Publier une version
-
-Pour les mainteneurs, **Publier.cmd** ouvre l’assistant de release. Connectez GitHub CLI avec `gh auth login`, sélectionnez `rri999/rriSwitcher` et indiquez la version ainsi que les nouveautés. Le mode essai permet de vérifier la préparation avant publication. Une release destinée aux utilisateurs doit contenir l’exécutable, son empreinte SHA-256 et les sources correspondantes.
-
-## Vérifications de développement
-
-- `go vet -tags production ./...` et `go test -tags production ./...` (Windows, Go 1.27).
-- `node --test "tests/js/*.test.mjs"` teste les modules purs de l’interface.
-- `node tests/ui/smoke.mjs` pilote l’interface dans Chromium avec un faux moteur (`npm i playwright` au préalable).
-- L’intégration continue (`.github/workflows/ci.yml`) exécute ces étapes et liste, à titre indicatif, le code mort avec `deadcode`.
-- `Publier.ps1` modifie `releaseId` et la liste des nouveautés dans `cmd/relais/ui/app.js` : conservez-les dans ce fichier.
-
-## Sources et contact
-
-L’archive des sources est accessible depuis **Réglages → À propos**. Les scripts **Build.ps1** et **Publier.ps1** servent à compiler et préparer une release. La licence est dans [LICENSE](LICENSE). Pour afficher un contact Discord, renseignez `DiscordContact` dans `internal/relaisui/about.go`, puis recompilez.
+Dans **Réglages → À propos**, vous pouvez exporter les sources correspondant à votre version. rriSwitcher est distribué sous la [licence GPL](LICENSE).

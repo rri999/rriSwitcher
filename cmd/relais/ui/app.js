@@ -35,10 +35,10 @@ function visibleAccounts(rows,platform){
 const here=()=>visibleAccounts(accounts,selected);
 const isActiveHere=a=>a.platform===selected && a.active && !a.broken;
 const launcherErrors=new Map();
-let loaded = false, language = "fr", sortMode = "alpha";
+let loaded = false, language = "en", sortMode = "alpha";
 const releaseId = "3.7.4";
 let preferencesReady = false, writes = Promise.resolve();
-const preferences = {theme:"dark",language:"fr",size:"normal",view:{expanded:false,platforms:[],readNotes:"",avatars:{},sort:"alpha"}};
+const preferences = {theme:"dark",language:"en",size:"normal",view:{expanded:false,platforms:[],readNotes:"",avatars:{},sort:"alpha"}};
 function persistPreferences(onFailure) {
   if (!preferencesReady) return;
   const snapshot = structuredClone(preferences);
@@ -978,7 +978,7 @@ async function start() {
   sortMode = preferences.view.sort; $("sort").value = sortMode;
   $("notes").classList.toggle("unread",preferences.view.readNotes !== releaseId);
   const lang = saved.language || localStorage.getItem("relais-lang") || localStorage.getItem("ui-language");
-  await setLanguage(lang==="en" ? "en" : "fr");
+  await setLanguage(lang==="fr" ? "fr" : "en");
   applySize(saved.size || localStorage.getItem("relais-scale") || localStorage.getItem("ui-size"));
   await applyTheme(saved.theme || localStorage.getItem("relais-theme"));
   preferencesReady=true;

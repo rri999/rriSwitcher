@@ -19,7 +19,7 @@ func bundle() error {
 	defer os.Remove(temp.Name())
 	defer temp.Close()
 	archive := zip.NewWriter(temp)
-	roots := []string{"Build.cmd", "Build.ps1", "Publier.cmd", "Publier.ps1", "Test-interface.ps1", "Feuille-de-route.md", "Lisez-moi.txt", "README.md", "docs", "LICENSE", "go.mod", "go.sum", "build", "cmd", "internal", "tests", ".github", ".gitignore"}
+	roots := []string{"Build.cmd", "README.md", "docs", "LICENSE", "go.mod", "go.sum", "build", "cmd", "internal", ".github", ".gitignore"}
 	for _, root := range roots {
 		err = filepath.WalkDir(root, func(path string, entry fs.DirEntry, err error) error {
 			if err != nil {
