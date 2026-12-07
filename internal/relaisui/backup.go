@@ -39,7 +39,7 @@ const (
 
 // backupLaunchers lists what a backup can hold. Epic, Epic Classic and Riot keep
 // their sessions in the engine's LoginCache; Steam keeps them in its own client,
-// so only Relais' notes and appearances travel for it.
+// so only rriSwitcher' notes and appearances travel for it.
 var backupLaunchers = []struct {
 	id, key string
 	cache   bool
@@ -53,13 +53,13 @@ var backupLaunchers = []struct {
 var errNoAccounts = errors.New("Aucun compte enregistré à sauvegarder.")
 
 type backupManifest struct {
-	Format    string   `json:"format"`
-	Version   int      `json:"version"`
-	Relais    string   `json:"relais"`
-	Created   string   `json:"created"`
-	Launcher  string   `json:"launcher,omitempty"` // version 1: Epic only
-	Launchers []string `json:"launchers,omitempty"`
-	Accounts  int      `json:"accounts"`
+	Format     string   `json:"format"`
+	Version    int      `json:"version"`
+	AppVersion string   `json:"relais"`
+	Created    string   `json:"created"`
+	Launcher   string   `json:"launcher,omitempty"` // version 1: Epic only
+	Launchers  []string `json:"launchers,omitempty"`
+	Accounts   int      `json:"accounts"`
 }
 
 // exclusive keeps a backup or restore from overlapping a switch or a save.
@@ -90,8 +90,8 @@ func (s *Service) ExportBackup(password string) (string, error) {
 	if err := backupReady(); err != nil {
 		return "", err
 	}
-	name := "Relais-" + time.Now().Format("2006-01-02") + backupExt
-	path, err := application.Get().Dialog.SaveFile().SetFilename(name).AddFilter("Sauvegarde Relais", "*"+backupExt).PromptForSingleSelection()
+	name := "rriSwitcher-" + time.Now().Format("2006-01-02") + backupExt
+	path, err := application.Get().Dialog.SaveFile().SetFilename(name).AddFilter("Sauvegarde rriSwitcher", "*"+backupExt).PromptForSingleSelection()
 	if err != nil || path == "" {
 		return "", err
 	}
@@ -175,7 +175,7 @@ func (s *Service) buildBackup() ([]byte, int, error) {
 	if total == 0 {
 		return nil, 0, errNoAccounts
 	}
-	manifest, _ := json.Marshal(backupManifest{Format: backupFormat, Version: backupVersion, Relais: Version, Created: time.Now().UTC().Format(time.RFC3339), Launchers: included, Accounts: total})
+	manifest, _ := json.Marshal(backupManifest{Format: backupFormat, Version: backupVersion, AppVersion: Version, Created: time.Now().UTC().Format(time.RFC3339), Launchers: included, Accounts: total})
 	if err := add("manifest.json", manifest); err != nil {
 		return nil, 0, err
 	}
@@ -201,13 +201,13 @@ func (s *Service) writeBackup(path, password string) error {
 	return fsutil.WriteFileAtomic(path, data, 0o600)
 }
 
-// ImportBackup replaces the saved accounts and Relais settings with those of a backup file.
+// ImportBackup replaces the saved accounts and rriSwitcher settings with those of a backup file.
 // It returns the number of accounts restored, or 0 when the person cancelled the dialog.
 func (s *Service) ImportBackup(password string) (int, error) {
 	if err := backupReady(); err != nil {
 		return 0, err
 	}
-	path, err := application.Get().Dialog.OpenFile().SetTitle("Importer une sauvegarde Relais").AddFilter("Sauvegarde Relais", "*"+backupExt).PromptForSingleSelection()
+	path, err := application.Get().Dialog.OpenFile().SetTitle("Importer une sauvegarde rriSwitcher").AddFilter("Sauvegarde rriSwitcher", "*"+backupExt).PromptForSingleSelection()
 	if err != nil || path == "" {
 		return 0, err
 	}
@@ -263,7 +263,7 @@ func classifyEntry(name string, version int) (id, kind, rel string) {
 }
 
 func (s *Service) restoreBackup(path, password string) (int, error) {
-	invalid := errors.New("Ce fichier n’est pas une sauvegarde Relais valide.")
+	invalid := errors.New("Ce fichier n’est pas une sauvegarde rriSwitcher valide.")
 	if info, err := os.Stat(path); err != nil || !info.Mode().IsRegular() || info.Size() > maxBackupBytes {
 		return 0, invalid
 	}
@@ -299,7 +299,7 @@ func (s *Service) restoreBackup(path, password string) (int, error) {
 		return 0, invalid
 	}
 	if manifest.Version > backupVersion {
-		return 0, errors.New("Cette sauvegarde vient d’une version plus récente de Relais.")
+		return 0, errors.New("Cette sauvegarde vient d’une version plus récente de rriSwitcher.")
 	}
 	if manifest.Version == 1 && manifest.Launcher != epic {
 		return 0, invalid
@@ -489,7 +489,7 @@ func extractCache(files []*zip.File, names []string, stage string) error {
 		rel := names[i]
 		target := filepath.Join(stage, filepath.FromSlash(rel))
 		if !strings.HasPrefix(target, stage+string(os.PathSeparator)) {
-			return errors.New("Ce fichier n’est pas une sauvegarde Relais valide.")
+			return errors.New("Ce fichier n’est pas une sauvegarde rriSwitcher valide.")
 		}
 		if file.FileInfo().IsDir() {
 			if err := os.MkdirAll(target, 0o755); err != nil {
@@ -515,7 +515,7 @@ func extractCache(files []*zip.File, names []string, stage string) error {
 			err = cerr
 		}
 		if written += n; err != nil || n > int64(file.UncompressedSize64) || written > maxBackupBytes {
-			return errors.New("Ce fichier n’est pas une sauvegarde Relais valide.")
+			return errors.New("Ce fichier n’est pas une sauvegarde rriSwitcher valide.")
 		}
 	}
 	return nil

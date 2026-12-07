@@ -10,10 +10,10 @@ import (
 // Messages are exported so the English catalog can be checked against them.
 const (
 	Locked     = "Un fichier de session est encore utilisé par le lanceur. Fermez-le complètement (barre des tâches et zone de notification), puis réessayez."
-	Denied     = "Windows a refusé l’accès à un fichier de session. Fermez le lanceur puis réessayez ; si le problème persiste, lancez Relais en tant qu’administrateur."
+	Denied     = "Windows a refusé l’accès à un fichier de session. Fermez le lanceur puis réessayez ; si le problème persiste, lancez rriSwitcher en tant qu’administrateur."
 	Incomplete = "La session enregistrée est incomplète. Connectez-vous au compte dans le lanceur, puis utilisez « Reconnecter »."
 	Slow       = "Le lanceur ne s’est pas fermé à temps. Fermez-le vous-même, puis réessayez."
-	Registry   = "Relais n’a pas pu lire ou écrire le registre Windows. Relancez Relais en tant qu’administrateur."
+	Registry   = "rriSwitcher n’a pas pu lire ou écrire le registre Windows. Relancez rriSwitcher en tant qu’administrateur."
 )
 
 type explained struct {

@@ -40,7 +40,7 @@ func TestListFromPreviousRelais(t *testing.T) {
 	if err := platform.InitDataPaths(root); err != nil {
 		t.Fatal(err)
 	}
-	service := New("Relais-QA")
+	service := New("rriSwitcher-QA")
 	if _, err := service.PreviewSave(epic); err == nil || err.Error() != "Aucune session Aperçu trouvée. Si vous utilisez le lanceur classique, sélectionnez Classique sur la page Epic Games." {
 		t.Fatalf("missing preview session: %v", err)
 	}
@@ -116,7 +116,7 @@ func TestListFromPreviousRelais(t *testing.T) {
 	if err := os.WriteFile(legacy, []byte("{}"), 0600); err != nil {
 		t.Fatal(err)
 	}
-	reloaded, err := New("Relais-QA").Preferences()
+	reloaded, err := New("rriSwitcher-QA").Preferences()
 	if err != nil || !reflect.DeepEqual(reloaded, prefs) {
 		t.Fatalf("preferences after restart: %+v %v", reloaded, err)
 	}

@@ -31,7 +31,7 @@ func TestNewer(t *testing.T) {
 }
 
 func TestValidRepo(t *testing.T) {
-	for repo, want := range map[string]bool{"elouan/Relais": true, "a/b/c": false, "": false, "a/": false, "a b/c": false, "../x": false} {
+	for repo, want := range map[string]bool{"elouan/rriSwitcher": true, "a/b/c": false, "": false, "a/": false, "a b/c": false, "../x": false} {
 		if got := ValidRepo(repo); got != want {
 			t.Errorf("ValidRepo(%q)=%v", repo, got)
 		}
@@ -55,12 +55,12 @@ func sum(b []byte) string { h := sha256.Sum256(b); return "sha256:" + hex.Encode
 
 func TestDownloadAndInstall(t *testing.T) {
 	dir := t.TempDir()
-	target := filepath.Join(dir, "Relais.exe")
+	target := filepath.Join(dir, "rriSwitcher.exe")
 	os.WriteFile(target, fakeExe("old"), 0o755)
 	asset := fakeExe("new")
-	c := serve(t, asset, "Relais.exe", sum(asset))
+	c := serve(t, asset, "rriSwitcher.exe", sum(asset))
 	rel, err := c.Latest(context.Background())
-	if err != nil || rel.Version != "3.5.0" || rel.AssetName != "Relais.exe" || rel.Notes != "Notes" {
+	if err != nil || rel.Version != "3.5.0" || rel.AssetName != "rriSwitcher.exe" || rel.Notes != "Notes" {
 		t.Fatalf("%+v %v", rel, err)
 	}
 	staged, err := c.Download(context.Background(), rel, target, nil)
@@ -88,9 +88,9 @@ func TestDownloadAndInstall(t *testing.T) {
 
 func TestBadDigest(t *testing.T) {
 	dir := t.TempDir()
-	target := filepath.Join(dir, "Relais.exe")
+	target := filepath.Join(dir, "rriSwitcher.exe")
 	asset := fakeExe("new")
-	c := serve(t, asset, "Relais.exe", "sha256:"+hex.EncodeToString(make([]byte, 32)))
+	c := serve(t, asset, "rriSwitcher.exe", "sha256:"+hex.EncodeToString(make([]byte, 32)))
 	rel, _ := c.Latest(context.Background())
 	if _, err := c.Download(context.Background(), rel, target, nil); err == nil {
 		t.Fatal("expected digest error")
@@ -102,9 +102,9 @@ func TestBadDigest(t *testing.T) {
 
 func TestNotAProgram(t *testing.T) {
 	dir := t.TempDir()
-	c := serve(t, []byte("hello"), "Relais.exe", "")
+	c := serve(t, []byte("hello"), "rriSwitcher.exe", "")
 	rel, _ := c.Latest(context.Background())
-	if _, err := c.Download(context.Background(), rel, filepath.Join(dir, "Relais.exe"), nil); err == nil {
+	if _, err := c.Download(context.Background(), rel, filepath.Join(dir, "rriSwitcher.exe"), nil); err == nil {
 		t.Fatal("expected invalid program error")
 	}
 }
@@ -112,12 +112,12 @@ func TestNotAProgram(t *testing.T) {
 func TestZipAsset(t *testing.T) {
 	var buf bytes.Buffer
 	zw := zip.NewWriter(&buf)
-	w, _ := zw.Create("Relais-3.5.0/Relais.exe")
+	w, _ := zw.Create("rriSwitcher-3.5.0/rriSwitcher.exe")
 	w.Write(fakeExe("zip"))
 	zw.Close()
 	dir := t.TempDir()
-	target := filepath.Join(dir, "Relais.exe")
-	c := serve(t, buf.Bytes(), "Relais-3.5.0.zip", sum(buf.Bytes()))
+	target := filepath.Join(dir, "rriSwitcher.exe")
+	c := serve(t, buf.Bytes(), "rriSwitcher-3.5.0.zip", sum(buf.Bytes()))
 	rel, err := c.Latest(context.Background())
 	if err != nil {
 		t.Fatal(err)
@@ -133,11 +133,11 @@ func TestZipAsset(t *testing.T) {
 
 func TestRefusesForeignHost(t *testing.T) {
 	c := &Client{Repo: "o/r"}
-	_, err := c.Download(context.Background(), &Release{URL: "https://evil.example/Relais.exe", AssetName: "Relais.exe"}, filepath.Join(t.TempDir(), "Relais.exe"), nil)
+	_, err := c.Download(context.Background(), &Release{URL: "https://evil.example/rriSwitcher.exe", AssetName: "rriSwitcher.exe"}, filepath.Join(t.TempDir(), "rriSwitcher.exe"), nil)
 	if err == nil {
 		t.Fatal("expected refusal")
 	}
-	_, err = c.Download(context.Background(), &Release{URL: "http://github.com/x/Relais.exe", AssetName: "Relais.exe"}, filepath.Join(t.TempDir(), "Relais.exe"), nil)
+	_, err = c.Download(context.Background(), &Release{URL: "http://github.com/x/rriSwitcher.exe", AssetName: "rriSwitcher.exe"}, filepath.Join(t.TempDir(), "rriSwitcher.exe"), nil)
 	if err == nil {
 		t.Fatal("expected http refusal")
 	}

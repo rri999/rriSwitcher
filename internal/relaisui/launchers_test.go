@@ -149,7 +149,7 @@ func checkLauncherRouting(t *testing.T, s *Service, base, data string) {
 	if err = s.RemoveAccount("Steam", sid); err != nil {
 		t.Fatal(err)
 	}
-	rows, err = New("Relais-QA").ListLauncher("Steam")
+	rows, err = New("rriSwitcher-QA").ListLauncher("Steam")
 	if err != nil || len(rows) != 1 || rows[0].ID == sid {
 		t.Fatal("Steam removal not persisted", err)
 	}

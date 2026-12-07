@@ -9,7 +9,7 @@ import (
 	"golang.org/x/sys/windows/registry"
 )
 
-// Use a stable value name so moving a portable Relais install updates the
+// Use a stable value name so moving a portable rriSwitcher install updates the
 // existing registration. The Windows Run entry is derived from engine settings.
 type startupRegistration interface {
 	read() (string, error)

@@ -7,7 +7,7 @@ func TestTrayRequest(t *testing.T) {
 		args   []string
 		hidden bool
 	}{
-		{nil, false}, {[]string{"Relais.exe"}, false}, {[]string{"Relais.exe", "-tray"}, true}, {[]string{"--tray"}, true}, {[]string{"C:/tray/Relais.exe"}, false},
+		{nil, false}, {[]string{"rriSwitcher.exe"}, false}, {[]string{"rriSwitcher.exe", "-tray"}, true}, {[]string{"--tray"}, true}, {[]string{"C:/tray/rriSwitcher.exe"}, false},
 	} {
 		if startInTray(test.args, false) {
 			t.Errorf("disabled tray hid window with %q", test.args)

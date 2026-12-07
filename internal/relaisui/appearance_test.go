@@ -50,7 +50,7 @@ func checkAccountAppearance(t *testing.T, service *Service, id, accountsDir stri
 	}
 	check := func(expected platform.AccountAppearance) {
 		t.Helper()
-		rows, err := New("Relais-QA").List()
+		rows, err := New("rriSwitcher-QA").List()
 		if err != nil || len(rows) != 2 {
 			t.Fatalf("accounts: %d %v", len(rows), err)
 		}

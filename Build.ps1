@@ -1,9 +1,9 @@
-# Relais - Windows x64 build script (ASCII-only to avoid encoding issues)
+# rriSwitcher - Windows x64 build script (ASCII-only to avoid encoding issues)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 
 Write-Host ""
-Write-Host "=== Compilation de Relais ===" -ForegroundColor Cyan
+Write-Host "=== Compilation de rriSwitcher ===" -ForegroundColor Cyan
 Write-Host ("Dossier : " + $PSScriptRoot)
 Write-Host ""
 
@@ -26,17 +26,17 @@ Write-Host ""
 try {
     go run ./cmd/sourcebundle
     if ($LASTEXITCODE -ne 0) { throw "Archive source indisponible." }
-    go build -buildvcs=false -trimpath -tags production -ldflags "-s -w -H=windowsgui" -o Relais.exe ./cmd/relais
+    go build -buildvcs=false -trimpath -tags production -ldflags "-s -w -H=windowsgui" -o rriSwitcher.exe ./cmd/relais
     if ($LASTEXITCODE -ne 0) {
-        throw ("La compilation de Relais a echoue (code " + $LASTEXITCODE + ").")
+        throw ("La compilation de rriSwitcher a echoue (code " + $LASTEXITCODE + ").")
     }
-    $exe = Join-Path $PSScriptRoot "Relais.exe"
+    $exe = Join-Path $PSScriptRoot "rriSwitcher.exe"
     if (-not (Test-Path -LiteralPath $exe)) {
-        throw "Relais.exe introuvable apres la compilation."
+        throw "rriSwitcher.exe introuvable apres la compilation."
     }
     $size = [math]::Round((Get-Item -LiteralPath $exe).Length / 1MB, 1)
     Write-Host ""
-    Write-Host ("OK - Relais.exe cree (" + $size + " Mo)") -ForegroundColor Green
+    Write-Host ("OK - rriSwitcher.exe cree (" + $size + " Mo)") -ForegroundColor Green
     Write-Host ("Chemin : " + $exe)
     Write-Host ""
 } catch {

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data:; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Relais · Mes comptes</title><link rel="stylesheet" href="/style.css">
+  <title>rriSwitcher · Mes comptes</title><link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <div class="shell" id="shell">
   <aside aria-label="Navigation">
-    <div class="brand"><img src="/art/brand.png" alt="Relais"><strong class="caption" aria-hidden="true">Relais</strong></div>
+    <div class="brand"><img src="/art/brand.png" alt="rriSwitcher"><strong class="caption" aria-hidden="true">rriSwitcher</strong></div>
     <nav id="platforms" aria-label="Plateformes"></nav>
     <div class="divider"></div>
     <button class="rail-button" id="platform-add" aria-label="Ajouter une plateforme" title="Ajouter une plateforme"><svg class="rail-icon circled" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12 7.5v9"/></svg><span class="caption">Ajouter une plateforme</span></button>
@@ -18,10 +18,10 @@
     </div>
   </aside>
   <div class="workspace">
-    <header><div class="breadcrumb"><b>Relais</b><span aria-hidden="true">/</span><span>Mes comptes</span></div>
+    <header><div class="breadcrumb"><b>rriSwitcher</b><span aria-hidden="true">/</span><span>Mes comptes</span></div>
       <label class="search"><span class="glyph" aria-hidden="true">&#xE721;</span><input type="search" id="search" aria-label="Rechercher un compte" placeholder="Rechercher un compte…" autocomplete="off"><kbd aria-hidden="true">Ctrl K</kbd></label>
       <button class="gear" id="options" aria-label="Réglages" title="Réglages"><span class="gear-icon" aria-hidden="true"></span></button>
-      <button type="button" class="window-close" id="close" aria-label="Fermer Relais" title="Fermer Relais"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <button type="button" class="window-close" id="close" aria-label="Fermer rriSwitcher" title="Fermer rriSwitcher"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
     </header>
     <main>
       <div class="page-heading"><h1 id="title"><span class="title-mark" id="title-mark" aria-hidden="true"></span><span id="title-text">Epic Games</span></h1>
@@ -39,7 +39,7 @@
       <div id="tag-filter" hidden><button type="button" class="secondary" id="reset-filter"></button> <label>Couleur de l’étiquette <input type="color" id="filter-color"></label></div>
       <section id="welcome" hidden>
         <img src="/art/hood.png" alt="">
-        <h2>Bienvenue dans Relais</h2>
+        <h2>Bienvenue dans rriSwitcher</h2>
         <p>Ajoutez votre premier compte Epic Games pour le retrouver ici.</p>
         <button id="first-connect">Ajouter mon premier compte</button>
         <button class="secondary" id="first-save">Enregistrer la session en cours</button>
@@ -85,7 +85,7 @@
           <select id="ui-lang"><option value="fr">Français</option><option value="en">English</option></select>
           <label class="setting-switch"><span>Démarrer avec Windows</span><input type="checkbox" role="switch" id="startup" disabled></label>
           <label class="setting-switch"><span>Mode tray</span><input type="checkbox" role="switch" id="tray-mode" aria-describedby="tray-hint"></label>
-          <p id="tray-hint" class="settings-hint">Gardez Relais près de l’horloge Windows lorsque vous fermez la fenêtre.</p>
+          <p id="tray-hint" class="settings-hint">Gardez rriSwitcher près de l’horloge Windows lorsque vous fermez la fenêtre.</p>
         </fieldset>
         <fieldset>
           <legend>Mises à jour</legend>
@@ -111,7 +111,7 @@
           </div>
           <p id="backup-hint" class="settings-hint">Le fichier contient vos sessions de connexion : choisissez un mot de passe pour le chiffrer, ou conservez-le en lieu sûr. Epic Games, Epic Classique, Riot Games et les notes Steam sont inclus.</p>
           <label class="setting-switch"><span>Sauvegarde automatique chaque semaine</span><input type="checkbox" role="switch" id="auto-backup" aria-describedby="auto-backup-hint"></label>
-          <p id="auto-backup-hint" class="settings-hint">Relais garde les cinq dernières copies dans son dossier de données, sans mot de passe.</p>
+          <p id="auto-backup-hint" class="settings-hint">rriSwitcher garde les cinq dernières copies dans son dossier de données, sans mot de passe.</p>
         </fieldset>
       </div>
       <div class="prefs-panel" data-panel="appearance" hidden><label class="setting-switch"><span>Réduire les animations</span><input type="checkbox" role="switch" id="reduce-motion"></label>
@@ -142,10 +142,10 @@
         <div id="about">
           <p><strong id="about-version"></strong></p>
           <p id="about-engine"></p><p id="contact" hidden>Discord · <strong id="discord-name"></strong></p>
-          <p>Relais est distribué sous la licence GNU GPL v3. La police Nunito est distribuée sous la licence OFL.</p>
+          <p>rriSwitcher est distribué sous la licence GNU GPL v3. La police Nunito est distribuée sous la licence OFL.</p>
           <p>Cette archive contient les sources exactes de cette version, les scripts de compilation et les licences.</p>
           <div class="settings-actions">
-            <button type="button" id="source-export">Télécharger les sources de Relais</button>
+            <button type="button" id="source-export">Télécharger les sources de rriSwitcher</button>
             <a id="engine-source" href="https://github.com/TCNOco/TcNo-Acc-Switcher/tree/v4.0.9">Sources du moteur TcNo</a>
           </div>
         </div>

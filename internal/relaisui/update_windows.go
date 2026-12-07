@@ -48,7 +48,7 @@ func waitForExit(pid uint32) {
 	_, _ = windows.WaitForSingleObject(handle, 20000)
 }
 
-// ApplyUpdate swaps in the downloaded Relais.exe, starts it and ends this process.
+// ApplyUpdate swaps in the downloaded rriSwitcher.exe, starts it and ends this process.
 func (s *Service) ApplyUpdate() error {
 	if !s.busy.CompareAndSwap(false, true) {
 		return errors.New("Une opération est déjà en cours.")
@@ -72,7 +72,7 @@ func (s *Service) ApplyUpdate() error {
 	cmd.SysProcAttr = &syscall.SysProcAttr{CreationFlags: windows.DETACHED_PROCESS | windows.CREATE_NEW_PROCESS_GROUP}
 	if err := cmd.Start(); err != nil {
 		updater.Rollback(target)
-		return fail(errors.New("Impossible de redémarrer Relais. L’ancienne version a été conservée."))
+		return fail(errors.New("Impossible de redémarrer rriSwitcher. L’ancienne version a été conservée."))
 	}
 	_ = cmd.Process.Release()
 	Quitting.Store(true)

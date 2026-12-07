@@ -5,7 +5,7 @@ import "TcNo-Acc-Switcher/internal/i18n"
 // TrayLabels returns the notification-area menu texts in the interface language. The French
 // sources are the catalog keys, like everywhere else in the interface.
 func (s *Service) TrayLabels() (open, quit string) {
-	open, quit = "Ouvrir Relais", "Quitter"
+	open, quit = "Ouvrir rriSwitcher", "Quitter"
 	prefs, err := s.Preferences()
 	if err != nil {
 		return

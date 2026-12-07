@@ -23,7 +23,7 @@ jobs:
         env:
           CGO_ENABLED: "0"
       - name: Compilation
-        run: go build -buildvcs=false -trimpath -tags production -ldflags "-s -w -H=windowsgui" -o Relais.exe ./cmd/relais
+        run: go build -buildvcs=false -trimpath -tags production -ldflags "-s -w -H=windowsgui" -o rriSwitcher.exe ./cmd/relais
         env:
           CGO_ENABLED: "0"
 

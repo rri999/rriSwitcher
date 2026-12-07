@@ -17,7 +17,7 @@ func TestGoMessagesAreTranslated(t *testing.T) {
 		flowerror.Locked, flowerror.Denied, flowerror.Incomplete, flowerror.Slow, flowerror.Registry,
 		backupcrypt.ErrPassword.Error(),
 		"Cette sauvegarde est chiffrée : saisissez son mot de passe.",
-		"Ouvrir Relais", "Quitter",
+		"Ouvrir rriSwitcher", "Quitter",
 	} {
 		if messages[source] == "" {
 			t.Errorf("traduction anglaise absente : %q", source)

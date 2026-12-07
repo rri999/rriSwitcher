@@ -1,4 +1,4 @@
-// Build the corresponding source archive embedded by Relais.
+// Build the corresponding source archive embedded by rriSwitcher.
 package main
 
 import (

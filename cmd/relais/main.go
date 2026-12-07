@@ -1,4 +1,4 @@
-// Relais. Built from the GPL-3.0 TcNo v4.0.9 account-management packages.
+// rriSwitcher. Built from the GPL-3.0 TcNo v4.0.9 account-management packages.
 package main
 
 import (
@@ -89,7 +89,7 @@ func run() error {
 		return err
 	}
 	app := application.New(application.Options{
-		Icon: icon, Name: "Relais", Description: "Gestion locale des comptes de jeu",
+		Icon: icon, Name: "rriSwitcher", Description: "Gestion locale des comptes de jeu",
 		Services: []application.Service{application.NewService(service)},
 		Assets:   application.AssetOptions{Handler: files},
 		SingleInstance: &application.SingleInstanceOptions{UniqueID: instanceID, OnSecondInstanceLaunch: func(data application.SecondInstanceData) {
@@ -111,7 +111,7 @@ func run() error {
 			defer windows.CloseHandle(handle)
 		}
 		if errors.Is(err, windows.ERROR_ALREADY_EXISTS) {
-			return errors.New("Une version de Relais est déjà ouverte.")
+			return errors.New("Une version de rriSwitcher est déjà ouverte.")
 		}
 		if err != nil {
 			return err
@@ -121,7 +121,7 @@ func run() error {
 			return err
 		}
 		if active {
-			return errors.New("Fermez la fenêtre TcNo de l’ancienne version et son icône de notification pour reprendre ses comptes dans Relais.")
+			return errors.New("Fermez la fenêtre TcNo de l’ancienne version et son icône de notification pour reprendre ses comptes dans rriSwitcher.")
 		}
 		defer release()
 	}
@@ -144,7 +144,7 @@ func run() error {
 	}
 	winW, winH := preferredWindowSize()
 	win = app.Window.NewWithOptions(application.WebviewWindowOptions{
-		Name: "relais", Title: "Relais · Mes comptes", Width: winW, Height: winH, URL: "/",
+		Name: "relais", Title: "rriSwitcher · Mes comptes", Width: winW, Height: winH, URL: "/",
 		DisableResize: true, MaximiseButtonState: application.ButtonDisabled, FullscreenButtonState: application.ButtonDisabled,
 		Frameless: true, Hidden: startInTray(os.Args[1:], trayEnabled.Load()),
 		BackgroundType:   application.BackgroundTypeSolid,
@@ -169,7 +169,7 @@ func run() error {
 	var tray *application.SystemTray
 	createTray := func() *application.SystemTray {
 		menu := application.NewMenu()
-		open := menu.Add("Ouvrir Relais").OnClick(func(*application.Context) { show() })
+		open := menu.Add("Ouvrir rriSwitcher").OnClick(func(*application.Context) { show() })
 		quit := menu.Add("Quitter").OnClick(func(*application.Context) {
 			// Never interrupt a file transaction (switch, save, repair).
 			if service.Busy() {
@@ -181,7 +181,7 @@ func run() error {
 
 		iconTray := app.SystemTray.New()
 		iconTray.SetIcon(icon).OnClick(show).OnDoubleClick(show)
-		iconTray.SetTooltip("Relais")
+		iconTray.SetTooltip("rriSwitcher")
 		iconTray.SetMenu(menu)
 		iconTray.OnRightClick(func() {
 			openLabel, quitLabel := service.TrayLabels()
@@ -229,7 +229,7 @@ func main() {
 	relaisui.PrepareStart(os.Args[1:])
 	if err := run(); err != nil {
 		msg, _ := windows.UTF16PtrFromString(err.Error())
-		title, _ := windows.UTF16PtrFromString("Relais")
+		title, _ := windows.UTF16PtrFromString("rriSwitcher")
 		windows.NewLazySystemDLL("user32.dll").NewProc("MessageBoxW").Call(0, uintptr(unsafe.Pointer(msg)), uintptr(unsafe.Pointer(title)), 0x10)
 		os.Exit(1)
 	}

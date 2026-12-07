@@ -15,7 +15,7 @@ $files=@{};$files[$active]='joueur.txt'
 $des=@{Identifiers=@('eg');ExeLocationDefault=$stub;ExesToEnd=@('RelaisTestLauncher.exe');UniqueIdFile=$active;UniqueIdMethod='CREATE_ID_FILE';LoginFiles=$files;PathListToClear=@('SAME_AS_LOGIN_FILES');AllFilesRequired=$true}
 [IO.File]::WriteAllText((Join-Path $store 'Platforms.custom.json'),(@{Platforms=@{'Epic Games'=$des}} | ConvertTo-Json -Depth 9))
 [IO.File]::WriteAllText($active,$a)
-$prod=Join-Path $PSScriptRoot 'Relais.exe'
+$prod=Join-Path $PSScriptRoot 'rriSwitcher.exe'
 $psi=[Diagnostics.ProcessStartInfo]::new($prod)
 $psi.UseShellExecute=$false
 $psi.EnvironmentVariables['LOCALAPPDATA']=$local
@@ -73,7 +73,7 @@ try {
     $psi.Arguments=''
     $second=[Diagnostics.Process]::Start($psi)
     try {if (!$second.WaitForExit(6000)) {throw 'Seconde instance normale encore active.'}} finally {$second.Dispose()}
-    $handle=Until {$proc.Refresh(); if ($proc.MainWindowHandle -ne 0) {$proc.MainWindowHandle}} 'fenêtre Relais'
+    $handle=Until {$proc.Refresh(); if ($proc.MainWindowHandle -ne 0) {$proc.MainWindowHandle}} 'fenêtre rriSwitcher'
     $rootEl=[Windows.Automation.AutomationElement]::FromHandle($handle)
     $null=Until {Find 'Connecter mon premier compte'} 'accueil illustré'
     Start-Sleep -Milliseconds 900
@@ -106,7 +106,7 @@ try {
     $null=Until {Find 'Fond du compte'} 'fond du compte actif'
     Click 'Annuler'
     Switch-To 'Mistral' $b
-    Write-Output 'OK : enregistrement, ajout et aller-retour depuis les boutons de Relais.'
+    Write-Output 'OK : enregistrement, ajout et aller-retour depuis les boutons de rriSwitcher.'
     Click 'Connecter un autre compte'
     Click 'Continuer dans Epic'
     $null=Until {Find 'Connecte-toi dans Epic, puis reviens ici et enregistre le compte connecté.'} 'ajout du troisième compte'
@@ -124,10 +124,10 @@ try {
     Click 'Epic Games'
     Click 'Réglages'
     $null=Until {Find 'Thème'} 'réglages'
-    Click 'À propos de Relais'
-    $null=Until {Find 'Relais 3.5.0'} 'version Relais'
+    Click 'À propos de rriSwitcher'
+    $null=Until {Find 'rriSwitcher 3.5.0'} 'version rriSwitcher'
     $null=Until {Find 'Moteur TcNo Account Switcher 4.0.9'} 'version moteur'
-    $null=Until {Find 'Télécharger les sources de Relais'} 'sources locales'
+    $null=Until {Find 'Télécharger les sources de rriSwitcher'} 'sources locales'
     Click 'Retour aux réglages'
     $null=Until {Find 'Démarrer avec Windows'} 'préférence de démarrage'
     Click 'Fermer'
@@ -155,7 +155,7 @@ public static class CaptureRelais {
             using(var paint = Graphics.FromImage(image)) {
                 paint.Clear(Color.FromArgb(199,183,214));
                 var dc=paint.GetHdc();
-                try { if(!PrintWindow(hwnd,dc,2)) throw new Exception("Capture de Relais impossible."); }
+                try { if(!PrintWindow(hwnd,dc,2)) throw new Exception("Capture de rriSwitcher impossible."); }
                 finally { paint.ReleaseHdc(dc); }
             }
             foreach (int x in new int[]{8,image.Width-9}) foreach(int y in new int[]{8,image.Height-9}) {
@@ -172,7 +172,7 @@ public static class CaptureRelais {
     try {
       foreach ($state in 'reduite','developpee') {
         if ($state -eq 'developpee') {Click 'Développer la barre'}
-        $null=Until {Find 'Fermer Relais'} 'croix de fermeture'
+        $null=Until {Find 'Fermer rriSwitcher'} 'croix de fermeture'
         Start-Sleep -Milliseconds 500
         [CaptureRelais]::Save($handle,(Join-Path $PSScriptRoot ("apercu-"+$state+".png")))
       }
@@ -186,8 +186,8 @@ public static class CaptureRelais {
     $null=Until {Find 'Gestion des comptes à venir'} 'ajout de Battle.net'
     Click 'Epic Games'
     Write-Output 'OK : captures, déploiement du volet, notes et ajout de plateforme.'
-    Click 'Fermer Relais'
-    if (!$proc.WaitForExit(5000)) {throw 'La croix doit fermer Relais.'}
+    Click 'Fermer rriSwitcher'
+    if (!$proc.WaitForExit(5000)) {throw 'La croix doit fermer rriSwitcher.'}
     Write-Output 'OK : démarrage masqué, taille adaptative, angles graphite et fermeture depuis la croix.'
 } catch {
     if ($rootEl) {$rootEl.FindAll($tree,[Windows.Automation.Condition]::TrueCondition) | ForEach-Object {$_.Current.Name} | Select-Object -First 65 | Write-Output}

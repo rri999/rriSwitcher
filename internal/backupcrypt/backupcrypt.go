@@ -1,4 +1,4 @@
-// Package backupcrypt protects a Relais backup with a password.
+// Package backupcrypt protects a rriSwitcher backup with a password.
 //
 // Layout: magic | salt (16) | nonce (12) | AES-256-GCM ciphertext. The key comes
 // from PBKDF2-HMAC-SHA256. The magic string is authenticated as additional data,
@@ -70,7 +70,7 @@ func Encrypt(plain []byte, password string) ([]byte, error) {
 // Decrypt opens data produced by Encrypt.
 func Decrypt(data []byte, password string) ([]byte, error) {
 	if !IsEncrypted(data) || len(data) < len(magic)+saltSize+nonceSize+16 || len(data) > MaxSize {
-		return nil, errors.New("Ce fichier n’est pas une sauvegarde Relais chiffrée valide.")
+		return nil, errors.New("Ce fichier n’est pas une sauvegarde rriSwitcher chiffrée valide.")
 	}
 	rest := data[len(magic):]
 	salt, rest := rest[:saltSize], rest[saltSize:]

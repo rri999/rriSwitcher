@@ -89,7 +89,7 @@ const staticAttributes = [...document.querySelectorAll("[aria-label],[title],[pl
 async function setLanguage(next) {
   const catalog = await call("Messages",next);
   language = next; setCatalog(next,catalog);
-  document.documentElement.lang = next; document.title = t("Relais · Mes comptes");
+  document.documentElement.lang = next; document.title = t("rriSwitcher · Mes comptes");
   preferences.language = next; persistPreferences(); $("ui-lang").value = next;
   for (const [node,source] of staticText) node.textContent = t(source);
   for (const [node,attr,source] of staticAttributes) node.setAttribute(attr,t(source));
@@ -347,16 +347,16 @@ function reload(quiet = false) {
   });
 }
 const dialogs = {
-  save:["Enregistrer la session en cours","Relais sauvegarde la session ouverte dans Epic. Le lanceur peut redémarrer.","Nom du compte","Enregistrer"],
-  add:["Ajouter un autre compte","Relais rouvre Epic pour la connexion. Enregistrez d’abord le compte actuel si vous souhaitez le retrouver.","","Continuer dans Epic"],
+  save:["Enregistrer la session en cours","rriSwitcher sauvegarde la session ouverte dans Epic. Le lanceur peut redémarrer.","Nom du compte","Enregistrer"],
+  add:["Ajouter un autre compte","rriSwitcher rouvre Epic pour la connexion. Enregistrez d’abord le compte actuel si vous souhaitez le retrouver.","","Continuer dans Epic"],
   unlock:["Déverrouiller mes comptes","Saisis le mot de passe du stockage.","Mot de passe du stockage","Déverrouiller"],
   repair:["Reconnecter le compte","","","Reconnecter"],
   prefs:["Réglages","","","Fermer"],
-  restore:["Importer une sauvegarde","Les comptes enregistrés et les réglages de Relais seront remplacés par ceux de la sauvegarde. Une copie de l’état actuel est faite automatiquement.","Mot de passe (si la sauvegarde est chiffrée)","Choisir le fichier…"],
+  restore:["Importer une sauvegarde","Les comptes enregistrés et les réglages de rriSwitcher seront remplacés par ceux de la sauvegarde. Une copie de l’état actuel est faite automatiquement.","Mot de passe (si la sauvegarde est chiffrée)","Choisir le fichier…"],
   confirm:["Changer de compte ?","","","Changer de compte"],
   platforms:["Ajouter une plateforme","Choisissez un lanceur à afficher dans la barre latérale.","","Fermer"],
   notes:["Nouveautés","","","Fermer"],
-  about:["À propos de Relais","","","Fermer"],
+  about:["À propos de rriSwitcher","","","Fermer"],
   restart:["Mise à jour prête","","","Redémarrer maintenant"]
 };
 // [version, date, title, lines] — date empty string when unknown
@@ -366,10 +366,10 @@ const releases = [
   ["3.7.2","7 décembre 2026","Mode tray et interrupteurs",["Choisissez le comportement de fermeture dans Général. Les options activables utilisent des interrupteurs."]],
   ["3.7.1","7 décembre 2026","Présentation des comptes Epic",["Liste commune aux deux éditions, sélecteur repositionné et miniatures des thèmes."]],
   ["3.7.0","7 décembre 2026","Deux versions du lanceur Epic",["Sélectionnez Classique ou Aperçu sur la page Epic Games. Chaque version conserve ses propres comptes."]],
-  ["3.6.2","7 décembre 2026","Compatibilité Epic Games",["Relais explique quel lanceur utiliser si la session Epic Preview est introuvable."]],
+  ["3.6.2","7 décembre 2026","Compatibilité Epic Games",["rriSwitcher explique quel lanceur utiliser si la session Epic Preview est introuvable."]],
   ["3.6.1","6 décembre 2026","Enregistrement et fiches",["Aperçu du compte avant enregistrement et actualisation des sessions déjà enregistrées.","Retour à la ligne du compte après modification."]],
   ["3.6.0","6 décembre 2026","Comptes et préférences",["Filtre et couleurs des étiquettes, recherche étendue.","Suivi de la bascule, thème OLED et gestion du cache."]],
-  ["3.5.0","5 décembre 2026","Mises à jour et couleurs",["Mise à jour automatique depuis GitHub : Relais propose la nouvelle version, la télécharge, l’installe et redémarre.","Une couleur propre à chaque plateforme et son logo à côté du titre.","Logos de la barre latérale parfaitement centrés."]],
+  ["3.5.0","5 décembre 2026","Mises à jour et couleurs",["Mise à jour automatique depuis GitHub : rriSwitcher propose la nouvelle version, la télécharge, l’installe et redémarre.","Une couleur propre à chaque plateforme et son logo à côté du titre.","Logos de la barre latérale parfaitement centrés."]],
   ["3.4.1","novembre 2026","Gestion des comptes",["Supprimer un compte depuis sa fiche."]],
   ["3.4.0","novembre 2026","Steam et Riot Games",["Connexion et bascule depuis les onglets Steam et Riot Games."]],
   ["3.3.0","novembre 2026","Personnalisation des comptes",["Portrait au choix et dégradé réglable pour chaque compte."]],
@@ -423,8 +423,8 @@ function openDialog(next,value = "") {
   $("releases").hidden = next !== "notes";
   prefError("");
   if (next === "notes") showReleases();
-  if (next === "confirm") { $("hint").textContent = t("Relais va fermer puis relancer le lanceur pour passer sur « {name} ». Enregistrez votre progression dans les jeux ouverts avant de continuer.",{name:nameOf(switchTarget)}); $("hint").hidden = false; }
-  if (next === "restart") { $("hint").textContent = t("Relais {version} est prêt. Relais va se fermer puis redémarrer ; vos comptes et réglages sont conservés.",{version:update?.version || ""}); $("hint").hidden = false; }
+  if (next === "confirm") { $("hint").textContent = t("rriSwitcher va fermer puis relancer le lanceur pour passer sur « {name} ». Enregistrez votre progression dans les jeux ouverts avant de continuer.",{name:nameOf(switchTarget)}); $("hint").hidden = false; }
+  if (next === "restart") { $("hint").textContent = t("rriSwitcher {version} est prêt. rriSwitcher va se fermer puis redémarrer ; vos comptes et réglages sont conservés.",{version:update?.version || ""}); $("hint").hidden = false; }
   if (next === "prefs") {
     $("tray-mode").checked=!preferences.view.trayDisabled;
     $("update-check").checked = !preferences.view.noUpdateCheck;
@@ -443,7 +443,7 @@ function openDialog(next,value = "") {
     if (aboutEngine) aboutEngine.textContent = "";
     call("Versions").then(v=>{
       $("contact").hidden = !v.discord; $("discord-name").textContent = v.discord || "";
-      if (aboutVersion) aboutVersion.textContent = "Relais "+v.relais;
+      if (aboutVersion) aboutVersion.textContent = "rriSwitcher "+v.relais;
       if (aboutEngine) aboutEngine.textContent = t("Moteur TcNo Account Switcher {version}",{version:v.engine});
     }).catch(prefError);
   }
@@ -518,7 +518,7 @@ $("dialog").querySelector("form").onsubmit = event=>{
     const warning = kind==="save" ? await call("ConfirmSave",preview.platform,preview.id,value,!!preview.savedName) : key!==epic ? await call("LauncherAction",key,kind,kind==="repair" ? repairTarget.id : "",value) : kind === "add" ? await call("Add") : kind === "repair" ? await call("Repair",repairTarget.id) : "";
     await list();
     const message = kind==="save" && preview.savedName ? t("Session de « {name} » actualisée.",{name:preview.savedName}) : kind === "add" ? t("Connectez-vous dans Epic, puis revenez ici et enregistrez la session en cours.") : t("Compte « {name} » enregistré.",{name:kind === "repair" ? nameOf(repairTarget) : value.trim()});
-    notice(warning || (kind==="add" && key==="Steam" ? t("Terminez la connexion dans Steam puis revenez dans Relais.") : (kind==="add" ? message.replace("Epic",key===epic?"Epic":launcherLabel(key)) : message)),!!warning);
+    notice(warning || (kind==="add" && key==="Steam" ? t("Terminez la connexion dans Steam puis revenez dans rriSwitcher.") : (kind==="add" ? message.replace("Epic",key===epic?"Epic":launcherLabel(key)) : message)),!!warning);
   });
 };
 $("save").onclick = ()=>{
@@ -578,8 +578,8 @@ function renderUpdate() {
   const show = !!update?.available && !updateHidden && !locked && !$("search").value.trim();
   $("update").hidden = !show;
   if (!update?.available) return;
-  $("update-title").textContent = t("Relais {version} est disponible",{version:update.version});
-  $("update-sub").textContent = update.staged ? t("Téléchargée : redémarre Relais pour l’installer.") : t("Version installée : {current}",{current:update.current});
+  $("update-title").textContent = t("rriSwitcher {version} est disponible",{version:update.version});
+  $("update-sub").textContent = update.staged ? t("Téléchargée : redémarre rriSwitcher pour l’installer.") : t("Version installée : {current}",{current:update.current});
   $("update-go").textContent = t(update.staged ? "Redémarrer pour installer" : "Mettre à jour maintenant");
 }
 async function checkUpdate(manual) {
@@ -587,7 +587,7 @@ async function checkUpdate(manual) {
     update = await call("CheckUpdate"); updateHidden = false; renderUpdate();
     if (!manual) return;
     if (!update.configured) notice(t("Les mises à jour automatiques ne sont pas configurées dans cette version."),true);
-    else if (!update.available) notice(t("Relais est à jour (version {current}).",{current:update.current}));
+    else if (!update.available) notice(t("rriSwitcher est à jour (version {current}).",{current:update.current}));
   } catch (error) { if (manual) notice(t(error?.message || String(error)),true); }
 }
 $("update-go").onclick = ()=>{
@@ -618,14 +618,14 @@ $("copy-log").onclick = async ()=>{
   catch (error) { prefError(error); } finally { $("copy-log").disabled = false; }
 };
 async function readAutoBackup() {
-  const hint = $("auto-backup-hint"), base = t("Relais garde les cinq dernières copies dans son dossier de données, sans mot de passe.");
+  const hint = $("auto-backup-hint"), base = t("rriSwitcher garde les cinq dernières copies dans son dossier de données, sans mot de passe.");
   hint.textContent = base;
   try {
     const last = await call("AutoBackupStatus");
     if (last && !Number.isNaN(Date.parse(last))) hint.textContent = base + " " + t("Dernière copie : {when}.",{when:new Date(last).toLocaleDateString(language,{day:"numeric",month:"long",year:"numeric"})});
   } catch { /* l'indication est facultative */ }
 }
-// Verrouillage automatique : sans activité, Relais demande de verrouiller le stockage.
+// Verrouillage automatique : sans activité, rriSwitcher demande de verrouiller le stockage.
 const allowedLocks = [0,5,15,30,60];
 let lastActivity = Date.now();
 for (const type of ["pointerdown","keydown","wheel"]) addEventListener(type,()=>{ lastActivity = Date.now(); },{passive:true,capture:true});
@@ -691,7 +691,7 @@ function setMotion(value) {
 $("reduce-motion").onchange = e=>{preferences.view.reduceMotion=e.target.checked; setMotion(e.target.checked); persistPreferences();};
 const steps = [
   ["Choisir un lanceur","Sélectionnez Epic Games, Steam ou Riot Games dans la barre latérale."],
-  ["Retrouver ses comptes","Connectez-vous dans le lanceur. Enregistrez le compte dans Relais si nécessaire, puis cliquez sur Utiliser pour y revenir."],
+  ["Retrouver ses comptes","Connectez-vous dans le lanceur. Enregistrez le compte dans rriSwitcher si nécessaire, puis cliquez sur Utiliser pour y revenir."],
   ["Organiser ses comptes","Cliquez sur un portrait pour ajouter une note ou une étiquette. La recherche parcourt toutes les plateformes."]
 ];
 let guidePage = 0;
@@ -915,8 +915,8 @@ $("remove-account").onclick=()=>{
   const a=editing.account;
   $("remove-target").textContent=nameOf(a)+" · "+a.platform;
   $("remove-effect").textContent=t(a.platform==="Steam" ?
-    "Le profil sera masqué dans Relais. Vous pourrez le réafficher dans les réglages. Steam conservera sa connexion." :
-    "La session enregistrée dans Relais et sa personnalisation seront supprimées. Vous pourrez enregistrer ce compte à nouveau depuis le lanceur.");
+    "Le profil sera masqué dans rriSwitcher. Vous pourrez le réafficher dans les réglages. Steam conservera sa connexion." :
+    "La session enregistrée dans rriSwitcher et sa personnalisation seront supprimées. Vous pourrez enregistrer ce compte à nouveau depuis le lanceur.");
   $("remove-error").hidden=true;removeDialog.showModal();$("remove-cancel").focus();
 };
 $("remove-cancel").onclick=()=>removeDialog.close();
@@ -931,7 +931,7 @@ $("remove-confirm").onclick=async()=>{
     accounts=accounts.filter(row=>row.platform!==a.platform || row.id!==a.id);
     ++accountGeneration;
     editing.removed=true;removeDialog.close();appearanceDialog.close();render();await list();
-    notice(t("Compte retiré de Relais."));
+    notice(t("Compte retiré de rriSwitcher."));
   }catch(e){if(removeDialog.open){$("remove-error").hidden=false;$("remove-error").textContent=t(e?.message||String(e));}else notice(e?.message||String(e),true);}
   finally{committing=false;$("remove-confirm").disabled=$("remove-cancel").disabled=false;}
 };

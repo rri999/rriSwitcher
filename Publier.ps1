@@ -1,4 +1,4 @@
-# Relais - assistant de publication (ASCII-only to avoid encoding issues).
+# rriSwitcher - assistant de publication (ASCII-only to avoid encoding issues).
 # Lance-le avec Publier.cmd (double-clic) ou : powershell -ExecutionPolicy Bypass -File Publier.ps1
 # Prerequis : Go, et GitHub CLI (https://cli.github.com) connecte avec "gh auth login".
 $ErrorActionPreference = 'Stop'
@@ -61,7 +61,7 @@ function Get-Target {
 function Get-ReleaseName {
     $v = Get-Target
     if ($state.Name) { return $state.Name }
-    return "Relais $v"
+    return "rriSwitcher $v"
 }
 function Show-Flag([bool]$value) { if ($value) { 'Oui' } else { 'Non' } }
 
@@ -81,7 +81,7 @@ function Get-Rows {
         @{ Label = 'Pre-release (non proposee aux utilisateurs)'; Value = (Show-Flag $state.Prerelease) },
         @{ Label = 'Brouillon (draft)'; Value = (Show-Flag $state.Draft) },
         @{ Label = 'Verifier avant (go vet + tests)'; Value = (Show-Flag $state.Check) },
-        @{ Label = 'Compiler Relais.exe'; Value = (Show-Flag $state.Build) },
+        @{ Label = 'Compiler rriSwitcher.exe'; Value = (Show-Flag $state.Build) },
         @{ Label = 'Mode essai (compile, ne publie rien)'; Value = (Show-Flag $state.Trial) },
         @{ Label = '>>> PUBLIER'; Value = '' },
         @{ Label = 'Quitter'; Value = '' }
@@ -154,8 +154,8 @@ function Edit-Row([int]$index) {
                 $parsed = $null
                 if ([version]::TryParse($v, [ref]$parsed) -and $parsed.Build -ge 0 -and $parsed.Revision -lt 0) { $state.Custom = $parsed.ToString() } else { Write-Host 'Format attendu : X.Y.Z' -ForegroundColor Yellow; Start-Sleep 2 }
             } else { Write-Host 'Change d''abord le type de version sur "Version personnalisee".' -ForegroundColor Yellow; Start-Sleep 2 } }
-        3 { $state.Name = Read-Line 'Nom de la release (vide = "Relais X.Y.Z")' $state.Name
-            if ($state.Name -eq "Relais $(Get-Target)") { $state.Name = '' } }
+        3 { $state.Name = Read-Line 'Nom de la release (vide = "rriSwitcher X.Y.Z")' $state.Name
+            if ($state.Name -eq "rriSwitcher $(Get-Target)") { $state.Name = '' } }
         4 { $state.AppTitle = Read-Line 'Titre court affiche dans les notes de l''appli' $state.AppTitle }
         5 { Write-Host ''
             Write-Host 'Notes : une ligne par changement, ligne vide pour terminer.' -ForegroundColor Cyan
@@ -181,7 +181,7 @@ function Show-Form {
     $selected = 0
     while ($true) {
         Clear-Host
-        Write-Host '=== Publication de Relais ===' -ForegroundColor Cyan
+        Write-Host '=== Publication de rriSwitcher ===' -ForegroundColor Cyan
         Write-Host ("Version installee dans les sources : " + $current) -ForegroundColor DarkGray
         Write-Host 'Haut/Bas : choisir   Entree : modifier ou valider   Echap : quitter' -ForegroundColor DarkGray
         Write-Host ''
@@ -217,7 +217,7 @@ function Confirm-Publish {
     Write-Host ("Version : $current -> $target")
     Write-Host ("Release : " + (Get-ReleaseName) + "   (tag v$target)")
     Write-Host ("Depot   : " + $state.Repo)
-    Write-Host ("Notes   : " + $(if ($state.NotesRaw) { 'texte GitHub (modifiable)' } elseif ($state.Notes.Count) { ($state.Notes -join ' / ') } else { 'Relais ' + $target }))
+    Write-Host ("Notes   : " + $(if ($state.NotesRaw) { 'texte GitHub (modifiable)' } elseif ($state.Notes.Count) { ($state.Notes -join ' / ') } else { 'rriSwitcher ' + $target }))
     Write-Host ("Options : verifier=" + (Show-Flag $state.Check) + " compiler=" + (Show-Flag $state.Build) + " brouillon=" + (Show-Flag $state.Draft) + " essai=" + (Show-Flag $state.Trial))
     Write-Host ''
     foreach ($p in $problems) { Write-Host ("! " + $p) -ForegroundColor Yellow }
@@ -265,8 +265,8 @@ function Invoke-Publish {
             $t = [regex]::Replace($t, 'const UpdateRepository = "[^"]*"', "const UpdateRepository = `"$($state.Repo)`"")
             $t
         }
-        & $edit 'Lisez-moi.txt' { param($t) [regex]::Replace($t, '^Relais [0-9]+\.[0-9]+\.[0-9]+', "Relais $target") }
-        & $edit 'Test-interface.ps1' { param($t) [regex]::Replace($t, "Find 'Relais [0-9]+\.[0-9]+\.[0-9]+'", "Find 'Relais $target'") }
+        & $edit 'Lisez-moi.txt' { param($t) [regex]::Replace($t, '^rriSwitcher [0-9]+\.[0-9]+\.[0-9]+', "rriSwitcher $target") }
+        & $edit 'Test-interface.ps1' { param($t) [regex]::Replace($t, "Find 'rriSwitcher [0-9]+\.[0-9]+\.[0-9]+'", "Find 'rriSwitcher $target'") }
         & $edit 'cmd/relais/ui/app.js' {
             param($t)
             $old = [regex]::Match($t, 'const releaseId = "([^"]+)";').Groups[1].Value
@@ -275,7 +275,7 @@ function Invoke-Publish {
             $marker = '  [releaseId,'
             $at = $t.IndexOf($marker)
             if ($at -lt 0) { Write-Host 'Notes de l''appli : entree [releaseId,...] introuvable, non mise a jour.' -ForegroundColor Yellow; return $t }
-            $lines = if ($state.Notes.Count -gt 0) { $state.Notes } else { @("Relais $target.") }
+            $lines = if ($state.Notes.Count -gt 0) { $state.Notes } else { @("rriSwitcher $target.") }
             $items = ($lines | ForEach-Object { ConvertTo-Json ([string]$_) -Compress }) -join ','
             $nl = if ($t.Contains("`r`n")) { "`r`n" } else { "`n" }
             $months = @('janvier', "f$([char]0xE9)vrier", 'mars', 'avril', 'mai', 'juin', 'juillet', "ao$([char]0xFB)t", 'septembre', 'octobre', 'novembre', "d$([char]0xE9)cembre")
@@ -299,28 +299,28 @@ function Invoke-Publish {
             if ((Invoke-Native 'go' @('test', '-tags', 'production', './...')) -ne 0) { throw 'Des tests ont echoue.' }
         }
         if ($state.Build) {
-            Step 'Compilation de Relais.exe'
-            $flags = @('build', '-buildvcs=false', '-trimpath', '-tags', 'production', '-ldflags', '-s -w -H=windowsgui', '-o', 'Relais.exe', './cmd/relais')
+            Step 'Compilation de rriSwitcher.exe'
+            $flags = @('build', '-buildvcs=false', '-trimpath', '-tags', 'production', '-ldflags', '-s -w -H=windowsgui', '-o', 'rriSwitcher.exe', './cmd/relais')
             if ((Invoke-Native 'go' $flags) -ne 0) { throw 'La compilation a echoue.' }
         }
-        if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'Relais.exe'))) { throw 'Relais.exe est introuvable : active la compilation.' }
-        $size = [math]::Round((Get-Item -LiteralPath (Join-Path $PSScriptRoot 'Relais.exe')).Length / 1MB, 1)
-        Write-Host ("Relais.exe pret (" + $size + " Mo)") -ForegroundColor Green
+        if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'rriSwitcher.exe'))) { throw 'rriSwitcher.exe est introuvable : active la compilation.' }
+        $size = [math]::Round((Get-Item -LiteralPath (Join-Path $PSScriptRoot 'rriSwitcher.exe')).Length / 1MB, 1)
+        Write-Host ("rriSwitcher.exe pret (" + $size + " Mo)") -ForegroundColor Green
 
         if ($state.Trial) {
             Write-Host ''
             Write-Host 'Mode essai : rien n''a ete publie et les fichiers du projet sont restaures.' -ForegroundColor Yellow
         } else {
             Step ("Creation de la release " + $tag)
-            $ghArgs = @('release', 'create', $tag, 'Relais.exe', 'SHA256SUMS.txt', 'internal/relaisui/sources.zip', '--repo', $state.Repo, '--title', $name)
+            $ghArgs = @('release', 'create', $tag, 'rriSwitcher.exe', 'SHA256SUMS.txt', 'internal/relaisui/sources.zip', '--repo', $state.Repo, '--title', $name)
             $notesFile = $null
             $notesFile = Join-Path ([System.IO.Path]::GetTempPath()) ("relais-notes-" + [guid]::NewGuid().ToString('N') + '.md')
-            $body = if ($state.NotesRaw) { $state.NotesRaw } elseif ($state.Notes.Count) { ($state.Notes | ForEach-Object { '- ' + $_ }) -join "`n" } else { "Relais $target" }
-            $digest = (Get-FileHash -LiteralPath 'Relais.exe' -Algorithm SHA256).Hash.ToLowerInvariant()
-            [System.IO.File]::WriteAllText((Join-Path $PSScriptRoot 'SHA256SUMS.txt'), "$digest  Relais.exe`n", [System.Text.Encoding]::ASCII)
-            $body += "`n`nSHA-256 (Relais.exe) : $digest"
-            if ((Get-AuthenticodeSignature -LiteralPath 'Relais.exe').Status -ne 'Valid') {
-                $body += "`n`nCette version ne porte pas de signature Authenticode valide. Windows SmartScreen peut afficher un avertissement. Verifiez la provenance et le SHA-256 avant de lancer Relais."
+            $body = if ($state.NotesRaw) { $state.NotesRaw } elseif ($state.Notes.Count) { ($state.Notes | ForEach-Object { '- ' + $_ }) -join "`n" } else { "rriSwitcher $target" }
+            $digest = (Get-FileHash -LiteralPath 'rriSwitcher.exe' -Algorithm SHA256).Hash.ToLowerInvariant()
+            [System.IO.File]::WriteAllText((Join-Path $PSScriptRoot 'SHA256SUMS.txt'), "$digest  rriSwitcher.exe`n", [System.Text.Encoding]::ASCII)
+            $body += "`n`nSHA-256 (rriSwitcher.exe) : $digest"
+            if ((Get-AuthenticodeSignature -LiteralPath 'rriSwitcher.exe').Status -ne 'Valid') {
+                $body += "`n`nCette version ne porte pas de signature Authenticode valide. Windows SmartScreen peut afficher un avertissement. Verifiez la provenance et le SHA-256 avant de lancer rriSwitcher."
             }
             [System.IO.File]::WriteAllText($notesFile, $body, (Get-Utf8 $false))
             $ghArgs += @('--notes-file', $notesFile)
@@ -335,7 +335,7 @@ function Invoke-Publish {
             Write-Host ''
             Write-Host ("OK - " + $name + " publiee.") -ForegroundColor Green
             if ($url) { Write-Host $url }
-            Write-Host 'Les Relais deja installes proposeront la mise a jour au prochain demarrage.'
+            Write-Host 'Les rriSwitcher deja installes proposeront la mise a jour au prochain demarrage.'
             $ok = $true
         }
     } catch {

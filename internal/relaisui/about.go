@@ -9,7 +9,7 @@ import (
 const Version = "3.7.4"
 
 // UpdateRepository is the GitHub repository ("proprietaire/depot") whose latest
-// release carries Relais.exe. Leave it empty to turn automatic updates off.
+// release carries rriSwitcher.exe. Leave it empty to turn automatic updates off.
 const UpdateRepository = "rri999/rriSwitcher"
 
 // DiscordContact is the public support username shown in About.
@@ -27,7 +27,7 @@ func (s *Service) OpenEngineSources() error {
 	return application.Get().Browser.OpenURL("https://github.com/TCNOco/TcNo-Acc-Switcher/tree/v" + engineVersion)
 }
 func (s *Service) ExportSources() error {
-	path, err := application.Get().Dialog.SaveFile().SetFilename("Relais-"+Version+"-sources.zip").AddFilter("ZIP", "*.zip").PromptForSingleSelection()
+	path, err := application.Get().Dialog.SaveFile().SetFilename("rriSwitcher-"+Version+"-sources.zip").AddFilter("ZIP", "*.zip").PromptForSingleSelection()
 	if err != nil || path == "" {
 		return err
 	}

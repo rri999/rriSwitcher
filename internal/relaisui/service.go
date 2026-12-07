@@ -1,4 +1,4 @@
-// Relais, GPL-3.0. User-initiated Epic Preview operations only.
+// rriSwitcher, GPL-3.0. User-initiated Epic Preview operations only.
 package relaisui
 
 import (

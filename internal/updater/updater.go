@@ -102,7 +102,7 @@ type apiRelease struct {
 // ErrNoRelease means the repository has no published release yet.
 var ErrNoRelease = errors.New("Aucune version n’est encore publiée sur GitHub.")
 
-// Latest returns the newest published release that carries Relais.exe (or a zip holding it).
+// Latest returns the newest published release that carries rriSwitcher.exe (or a zip holding it).
 func (c *Client) Latest(ctx context.Context) (*Release, error) {
 	if !ValidRepo(c.Repo) {
 		return nil, errors.New("Le dépôt GitHub des mises à jour n’est pas configuré.")
@@ -148,9 +148,9 @@ func (c *Client) Latest(ctx context.Context) (*Release, error) {
 		name := strings.ToLower(asset.Name)
 		rank := -1
 		switch {
-		case name == "relais.exe":
+		case name == "rriswitcher.exe":
 			rank = 2
-		case strings.HasPrefix(name, "relais") && strings.HasSuffix(name, ".zip"):
+		case strings.HasPrefix(name, "rriswitcher") && !strings.Contains(name,"sources") && strings.HasSuffix(name, ".zip"):
 			rank = 1
 		}
 		if rank > best && asset.Size > 0 && asset.Size <= maxDownload {
@@ -163,7 +163,7 @@ func (c *Client) Latest(ctx context.Context) (*Release, error) {
 		}
 	}
 	if best < 0 {
-		return nil, errors.New("La version publiée ne contient pas Relais.exe.")
+		return nil, errors.New("La version publiée ne contient pas rriSwitcher.exe.")
 	}
 	return release, nil
 }
@@ -172,7 +172,7 @@ func (c *Client) agent() string {
 	if c.UserAgent != "" {
 		return c.UserAgent
 	}
-	return "Relais-updater"
+	return "rriSwitcher-updater"
 }
 
 func parseVersion(value string) ([3]int, bool) {
@@ -244,7 +244,7 @@ func (c *Client) Download(ctx context.Context, rel *Release, target string, prog
 	dir := filepath.Dir(target)
 	part, err := os.CreateTemp(dir, ".relais-update-*.part")
 	if err != nil {
-		return "", errors.New("Relais ne peut pas écrire dans son dossier : déplace-le dans un dossier modifiable pour utiliser la mise à jour automatique.")
+		return "", errors.New("rriSwitcher ne peut pas écrire dans son dossier : déplace-le dans un dossier modifiable pour utiliser la mise à jour automatique.")
 	}
 	partPath := part.Name()
 	defer os.Remove(partPath)
@@ -311,7 +311,7 @@ func extractExe(zipPath, dir string) (string, error) {
 	}
 	defer r.Close()
 	for _, f := range r.File {
-		if f.FileInfo().IsDir() || !strings.EqualFold(filepath.Base(strings.ReplaceAll(f.Name, "\\", "/")), "relais.exe") {
+		if f.FileInfo().IsDir() || !strings.EqualFold(filepath.Base(strings.ReplaceAll(f.Name, "\\", "/")), "rriswitcher.exe") {
 			continue
 		}
 		if f.UncompressedSize64 == 0 || f.UncompressedSize64 > maxDownload {
@@ -337,7 +337,7 @@ func extractExe(zipPath, dir string) (string, error) {
 		}
 		return out.Name(), nil
 	}
-	return "", errors.New("L’archive de mise à jour ne contient pas Relais.exe.")
+	return "", errors.New("L’archive de mise à jour ne contient pas rriSwitcher.exe.")
 }
 
 func checkExecutable(path string) error {
@@ -363,10 +363,10 @@ func Install(staged, target string) error {
 	}
 	old := OldPath(target)
 	if err := os.Remove(old); err != nil && !errors.Is(err, os.ErrNotExist) {
-		return errors.New("L’ancienne version est encore utilisée. Fermez les autres fenêtres Relais et réessayez.")
+		return errors.New("L’ancienne version est encore utilisée. Fermez les autres fenêtres rriSwitcher et réessayez.")
 	}
 	if err := os.Rename(target, old); err != nil {
-		return errors.New("Relais ne peut pas se remplacer : son dossier est protégé en écriture.")
+		return errors.New("rriSwitcher ne peut pas se remplacer : son dossier est protégé en écriture.")
 	}
 	if err := os.Rename(staged, target); err != nil {
 		_ = os.Rename(old, target)

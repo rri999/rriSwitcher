@@ -12,7 +12,7 @@ import (
 	"TcNo-Acc-Switcher/internal/updater"
 )
 
-// Quitting is set when Relais is really going to exit (update restart), so the
+// Quitting is set when rriSwitcher is really going to exit (update restart), so the
 // window-close hook lets the process end instead of hiding the window.
 var Quitting atomic.Bool
 
@@ -33,7 +33,7 @@ type UpdateInfo struct {
 }
 
 func (s *Service) updateClient() *updater.Client {
-	return &updater.Client{Repo: UpdateRepository, UserAgent: "Relais/" + Version}
+	return &updater.Client{Repo: UpdateRepository, UserAgent: "rriSwitcher/" + Version}
 }
 
 func currentExecutable() (string, error) {

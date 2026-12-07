@@ -1,7 +1,7 @@
 # Produits de compilation
-Relais.exe
-Relais.exe.old
-Relais.exe.new
+rriSwitcher.exe
+rriSwitcher.exe.old
+rriSwitcher.exe.new
 internal/relaisui/sources.zip
 relais-sources-*.zip
 
@@ -15,3 +15,7 @@ node_modules/
 
 /SHA256SUMS.txt
 /test-fenetre-*/
+
+/Relais.exe
+/Relais.exe.old
+/Relais.exe.new
