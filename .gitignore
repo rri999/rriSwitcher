@@ -1,0 +1,17 @@
+# Produits de compilation
+Relais.exe
+Relais.exe.old
+Relais.exe.new
+internal/relaisui/sources.zip
+relais-sources-*.zip
+
+# Données locales d'un lancement de test
+Interface/
+LoginCache/
+Backups/
+relais-preferences.json
+
+node_modules/
+
+/SHA256SUMS.txt
+/test-fenetre-*/

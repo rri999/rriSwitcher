@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Archive des sources embarquée
+        run: go run ./cmd/sourcebundle
+      - name: go vet
+        run: go vet -tags production ./...
+        env:
+          CGO_ENABLED: "0"
+      - name: Tests Go
+        run: go test -tags production ./...
+        env:
+          CGO_ENABLED: "0"
+      - name: Compilation
+        run: go build -buildvcs=false -trimpath -tags production -ldflags "-s -w -H=windowsgui" -o Relais.exe ./cmd/relais
+        env:
+          CGO_ENABLED: "0"
+
+  interface:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests des modules
+        run: node --test "tests/js/*.test.mjs"
+      - name: Test de fumée de l'interface
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          node tests/ui/smoke.mjs
+
+  code-mort:
+    # Informatif : liste les fonctions jamais atteintes depuis main. Ne bloque pas la CI.
+    runs-on: windows-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go run ./cmd/sourcebundle
+      - run: go run golang.org/x/tools/cmd/deadcode@latest -tags production ./cmd/relais
+        env:
+          CGO_ENABLED: "0"

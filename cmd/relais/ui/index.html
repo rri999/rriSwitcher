@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data:; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Relais · Mes comptes</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell" id="shell">
+  <aside aria-label="Navigation">
+    <div class="brand"><img src="/art/brand.png" alt="Relais"><strong class="caption" aria-hidden="true">Relais</strong></div>
+    <nav id="platforms" aria-label="Plateformes"></nav>
+    <div class="divider"></div>
+    <button class="rail-button" id="platform-add" aria-label="Ajouter une plateforme" title="Ajouter une plateforme"><svg class="rail-icon circled" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10.5"/><path d="M7.5 12h9M12 7.5v9"/></svg><span class="caption">Ajouter une plateforme</span></button>
+    <div class="rail-footer">
+      <button class="rail-button" id="notes" aria-label="Nouveautés" title="Nouveautés"><span class="rail-icon bell glyph" aria-hidden="true">&#xEA8F;</span><span class="caption">Nouveautés</span></button>
+      <button class="rail-button" id="toggle" aria-expanded="false" aria-label="Développer le menu" title="Développer le menu"><svg class="rail-icon chevrons" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 6 6-6 6m10-12 6 6-6 6"/></svg><span class="caption">Réduire le menu</span></button>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header><div class="breadcrumb"><b>Relais</b><span aria-hidden="true">/</span><span>Mes comptes</span></div>
+      <label class="search"><span class="glyph" aria-hidden="true">&#xE721;</span><input type="search" id="search" aria-label="Rechercher un compte" placeholder="Rechercher un compte…" autocomplete="off"><kbd aria-hidden="true">Ctrl K</kbd></label>
+      <button class="gear" id="options" aria-label="Réglages" title="Réglages"><span class="gear-icon" aria-hidden="true"></span></button>
+      <button type="button" class="window-close" id="close" aria-label="Fermer Relais" title="Fermer Relais"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </header>
+    <main>
+      <div class="page-heading"><h1 id="title"><span class="title-mark" id="title-mark" aria-hidden="true"></span><span id="title-text">Epic Games</span></h1>
+      <label id="epic-version-row" class="sort" hidden>Version du lanceur <select id="epic-version"><option value="classic">Classique</option><option value="preview">Aperçu</option></select></label></div>
+      <section id="update" class="detected update" aria-label="Mise à jour" hidden>
+        <div role="status"><strong id="update-title"></strong><div id="update-sub"></div></div>
+        <button type="button" id="update-go">Mettre à jour maintenant</button>
+        <button type="button" id="update-later" class="secondary">Rappeler plus tard</button>
+      </section>
+      <section id="detected" class="detected" aria-label="Compte détecté" hidden>
+        <div role="status"><strong>Enregistrer ce compte ?</strong><div id="detected-name"></div></div>
+        <button type="button" id="detected-save">Enregistrer</button>
+        <button type="button" id="detected-later" class="secondary">Plus tard</button>
+      </section>
+      <div id="tag-filter" hidden><button type="button" class="secondary" id="reset-filter"></button> <label>Couleur de l’étiquette <input type="color" id="filter-color"></label></div>
+      <section id="welcome" hidden>
+        <img src="/art/hood.png" alt="">
+        <h2>Bienvenue dans Relais</h2>
+        <p>Ajoutez votre premier compte Epic Games pour le retrouver ici.</p>
+        <button id="first-connect">Ajouter mon premier compte</button>
+        <button class="secondary" id="first-save">Enregistrer la session en cours</button>
+      </section>
+      <div id="platform-view" hidden>
+        <section class="hero" id="active-card" aria-label="Compte actif">
+          <span class="portrait" id="hero-avatar" aria-hidden="true"></span>
+          <div class="hero-copy"><h2 id="active-name">Chargement…</h2><span id="active-tags"></span><p id="active-note" class="hero-note" hidden></p></div>
+          <button type="button" class="secondary edit-active" id="edit-active" hidden><span class="glyph" aria-hidden="true">&#xE70F;</span>Personnaliser</button>
+        </section>
+        <div class="section-head"><h2>Comptes enregistrés <span id="account-count"></span></h2><div class="actions">
+          <label class="sort"><span>Trier</span><select id="sort" aria-label="Trier les comptes"><option value="alpha">Ordre alphabétique</option><option value="recent">Récemment utilisés</option><option value="custom">Ordre personnalisé</option></select></label>
+          <button id="save" class="secondary" aria-label="Enregistrer la session en cours">Enregistrer</button>
+          <button id="add" aria-label="Ajouter un autre compte"><span aria-hidden="true" class="button-plus">+</span>Ajouter un compte</button>
+        </div></div>
+        <p id="sort-hint" class="settings-hint" hidden>Faites glisser les comptes pour définir l’ordre.</p>
+        <div id="others"></div>
+        <section id="repairs" hidden><div class="section-head"><h2>Session expirée</h2></div><div id="broken"></div></section>
+      </div>
+      <section id="results" hidden><div id="matches"></div></section>
+      <section id="upcoming" class="empty-platform" hidden><h2>Gestion des comptes à venir</h2><p id="upcoming-text"></p></section>
+    </main>
+  </div>
+</div>
+<div id="status" role="status" aria-live="polite"></div>
+<div id="progress" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span><div class="progress-card"><strong id="progress-label"></strong><p id="switch-phase" hidden></p><button id="switch-cancel" type="button" hidden>Annuler</button></div></div>
+<dialog id="dialog" aria-labelledby="heading"><form>
+  <h2 id="heading"></h2><p id="hint"></p><div id="save-preview" aria-live="polite" hidden><small id="save-platform"></small><strong id="save-identity"></strong><span id="save-detail"></span></div><label id="label" for="field"></label><input id="field" maxlength="100" autocomplete="off">
+  <div id="choices" hidden></div>
+  <div id="releases" hidden></div>
+  <div id="prefs" hidden>
+    <div class="prefs-tabs" role="tablist" aria-label="Catégories des réglages">
+      <button type="button" role="tab" class="prefs-tab" data-tab="general" aria-selected="true">Général</button>
+      <button type="button" role="tab" class="prefs-tab" data-tab="appearance" aria-selected="false">Apparence</button>
+      <button type="button" role="tab" class="prefs-tab" data-tab="launchers" aria-selected="false">Lanceurs</button>
+      <button type="button" role="tab" class="prefs-tab" data-tab="about" aria-selected="false">À propos</button>
+    </div>
+    <div class="prefs-panels">
+      <div class="prefs-panel" data-panel="general"><fieldset><legend>Stockage local</legend><p id="storage-info" role="status"></p><button type="button" id="clear-cache">Vider le cache graphique</button></fieldset><button type="button" id="replay-guide">Revoir le tutoriel</button>
+        <fieldset>
+          <legend>Langue et démarrage</legend>
+          <label for="ui-lang">Langue</label>
+          <select id="ui-lang"><option value="fr">Français</option><option value="en">English</option></select>
+          <label class="setting-switch"><span>Démarrer avec Windows</span><input type="checkbox" role="switch" id="startup" disabled></label>
+          <label class="setting-switch"><span>Mode tray</span><input type="checkbox" role="switch" id="tray-mode" aria-describedby="tray-hint"></label>
+          <p id="tray-hint" class="settings-hint">Gardez Relais près de l’horloge Windows lorsque vous fermez la fenêtre.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Mises à jour</legend>
+          <label class="setting-switch"><span>Vérifier les mises à jour au démarrage</span><input type="checkbox" role="switch" id="update-check"></label>
+          <div class="settings-actions"><button type="button" id="update-now">Vérifier les mises à jour</button></div>
+        </fieldset>
+        <fieldset>
+          <legend>Sécurité et confort</legend>
+          <label class="setting-switch"><span>Confirmer avant de changer de compte</span><input type="checkbox" role="switch" id="confirm-switch"></label>
+          <label for="auto-lock">Verrouillage automatique après inactivité</label>
+          <select id="auto-lock" aria-describedby="auto-lock-hint"><option value="0">Jamais</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 heure</option></select>
+          <p id="auto-lock-hint" class="settings-hint">Nécessite un mot de passe de stockage défini dans le moteur.</p>
+          <div class="settings-actions"><button type="button" id="copy-log">Copier le journal de support</button></div>
+          <p class="settings-hint">Les noms et identifiants de comptes sont remplacés par des alias avant la copie.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Sauvegarde et restauration</legend>
+          <label for="backup-password">Mot de passe de la sauvegarde (facultatif)</label>
+          <input type="password" id="backup-password" autocomplete="new-password" maxlength="200" aria-describedby="backup-hint">
+          <div class="settings-actions">
+            <button type="button" id="backup-export">Exporter les comptes et réglages…</button>
+            <button type="button" id="backup-import">Importer une sauvegarde…</button>
+          </div>
+          <p id="backup-hint" class="settings-hint">Le fichier contient vos sessions de connexion : choisissez un mot de passe pour le chiffrer, ou conservez-le en lieu sûr. Epic Games, Epic Classique, Riot Games et les notes Steam sont inclus.</p>
+          <label class="setting-switch"><span>Sauvegarde automatique chaque semaine</span><input type="checkbox" role="switch" id="auto-backup" aria-describedby="auto-backup-hint"></label>
+          <p id="auto-backup-hint" class="settings-hint">Relais garde les cinq dernières copies dans son dossier de données, sans mot de passe.</p>
+        </fieldset>
+      </div>
+      <div class="prefs-panel" data-panel="appearance" hidden><label class="setting-switch"><span>Réduire les animations</span><input type="checkbox" role="switch" id="reduce-motion"></label>
+        <fieldset>
+          <label id="theme-label">Thème</label>
+          <div class="theme-picks" role="group" aria-labelledby="theme-label">
+            <button type="button" data-theme="dark">Sombre</button><button type="button" data-theme="light">Clair</button><button type="button" data-theme="system">Système</button><button type="button" data-theme="oled">OLED</button>
+          </div>
+          <label for="ui-size">Taille du texte</label>
+          <select id="ui-size"><option value="small">Compacte</option><option value="normal">Standard</option><option value="large">Confortable</option></select>
+          <p class="settings-hint">La taille de la fenêtre s’adapte à votre écran au lancement.</p>
+        </fieldset>
+      </div>
+      <div class="prefs-panel" data-panel="launchers" hidden>
+        <fieldset>
+          <div class="settings-actions">
+            <button type="button" id="locate">Définir l’emplacement d’Epic Games Launcher…</button>
+            <button type="button" id="reload">Actualiser la liste</button>
+          </div>
+          <p class="settings-hint">Indiquez où se trouve le lanceur et actualisez la liste des comptes enregistrés.</p>
+        </fieldset>
+        <fieldset id="hidden-steam" hidden>
+          <legend>Comptes Steam masqués</legend>
+          <div id="hidden-list"></div>
+        </fieldset>
+      </div>
+      <div class="prefs-panel" data-panel="about" hidden>
+        <div id="about">
+          <p><strong id="about-version"></strong></p>
+          <p id="about-engine"></p><p id="contact" hidden>Discord · <strong id="discord-name"></strong></p>
+          <p>Relais est distribué sous la licence GNU GPL v3. La police Nunito est distribuée sous la licence OFL.</p>
+          <p>Cette archive contient les sources exactes de cette version, les scripts de compilation et les licences.</p>
+          <div class="settings-actions">
+            <button type="button" id="source-export">Télécharger les sources de Relais</button>
+            <a id="engine-source" href="https://github.com/TCNOco/TcNo-Acc-Switcher/tree/v4.0.9">Sources du moteur TcNo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p id="pref-error" role="alert" hidden></p>
+  <div class="dialog-actions"><button type="button" id="back" class="secondary">Annuler</button><button id="accept">Fermer</button></div>
+</form></dialog>
+<dialog id="appearance-dialog" aria-labelledby="appearance-heading"><form id="appearance-form">
+  <h2 id="appearance-heading">Personnaliser le compte</h2>
+  <div id="appearance-preview" class="hero appearance-preview">
+    <span id="preview-avatar" class="portrait" aria-hidden="true"></span><strong id="preview-name"></strong>
+  </div>
+  <fieldset><legend>Image de profil</legend>
+    <div class="actions"><button type="button" id="pick-portrait" class="secondary">Choisir une image…</button>
+    <button type="button" id="auto-portrait" class="secondary">Réinitialiser</button></div>
+    <input id="portrait-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+    <div id="crop" class="crop" hidden>
+      <canvas id="crop-canvas" width="320" height="320" tabindex="0" role="img" aria-label="Cadrage du portrait"></canvas>
+      <label class="crop-zoom">Zoom<input id="crop-zoom" type="range" min="1" max="6" step="0.01" value="1"></label>
+      <p class="settings-hint">Faites glisser l’image pour la repositionner ; utilisez la molette ou le curseur pour zoomer.</p>
+    </div>
+    <p class="settings-hint">PNG, JPEG ou WebP · 10 Mo maximum.</p>
+  </fieldset>
+  <fieldset><legend>Fond du compte</legend>
+    <select id="banner-type" aria-label="Fond du compte">
+      <option value="">Automatique</option><option value="gradient">Dégradé personnalisé</option><option value="none">Couleur unie</option>
+    </select>
+    <div id="banner-colors" hidden>
+      <label>Couleur de départ<input id="color-start" type="color" value="#34465a"></label>
+      <label>Couleur de fin<input id="color-end" type="color" value="#63516b"></label>
+    </div>
+  </fieldset>
+  <fieldset><legend>Note et étiquettes</legend>
+    <label for="note-field">Note</label>
+    <textarea id="note-field" rows="3" maxlength="500" placeholder="Rôle du compte, rappel…"></textarea>
+    <label for="tag-field">Étiquettes</label>
+    <div id="tag-list" class="tag-list"></div>
+    <input id="tag-field" list="tag-suggestions" maxlength="24" placeholder="Ajouter une étiquette, puis Entrée" autocomplete="off"><datalist id="tag-suggestions"></datalist>
+  </fieldset>
+  <p id="appearance-error" role="alert" hidden></p>
+  <button type="button" class="secondary remove-link" id="remove-account">Supprimer ce compte</button>
+  <div class="dialog-actions"><button type="button" class="secondary" id="appearance-cancel">Annuler</button><button id="appearance-save">Enregistrer</button></div>
+</form></dialog>
+<dialog id="remove-dialog" aria-labelledby="remove-heading">
+  <h2 id="remove-heading">Supprimer ce compte ?</h2>
+  <p><strong id="remove-target"></strong></p><p id="remove-effect"></p>
+  <p id="remove-error" role="alert" hidden></p>
+  <div class="dialog-actions"><button type="button" class="secondary" id="remove-cancel" autofocus>Annuler</button><button type="button" id="remove-confirm">Supprimer</button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guide-title"><small id="guide-page"></small><h2 id="guide-title"></h2><p id="guide-body"></p><button type="button" id="guide-skip" class="secondary">Passer</button> <button type="button" id="guide-next"></button></dialog>
+<template id="theme-miniature"><svg aria-hidden="true" focusable="false" class="theme-mini" viewBox="0 0 124 78">
+<rect width="124" height="78" fill="var(--canvas)"/><path d="M0 0h18v78H0z" fill="var(--rail)"/>
+<g fill="var(--muted)"><circle cx="9" cy="11" r="3"/><circle cx="9" cy="31" r="2"/><circle cx="9" cy="40" r="2"/></g>
+<rect x="4" y="17" width="10" height="8" rx="3" fill="var(--selected)"/><circle cx="9" cy="21" r="2" fill="var(--accent)"/>
+<rect x="24" y="7" width="25" height="3" rx="1.5" fill="var(--text)"/><rect x="89" y="6" width="26" height="5" rx="2.5" fill="var(--hover)"/>
+<rect x="24" y="16" width="93" height="24" rx="4" fill="var(--hero-start)"/><circle cx="37" cy="28" r="7" fill="var(--accent)"/><rect x="49" y="25" width="35" height="3" rx="1.5" fill="var(--text)"/>
+<rect x="49" y="31" width="20" height="2" rx="1" fill="var(--muted)"/><rect x="24" y="46" width="93" height="25" rx="3" fill="var(--panel)" stroke="var(--soft-line)"/>
+<path d="M25 58h91" stroke="var(--line)"/><g fill="var(--muted)"><circle cx="31" cy="52" r="2"/><circle cx="31" cy="65" r="2"/><rect x="38" y="51" width="26" height="2" rx="1"/><rect x="38" y="64" width="19" height="2" rx="1"/></g><g fill="var(--accent)"><rect x="98" y="50" width="12" height="4" rx="2"/><rect x="98" y="63" width="12" height="4" rx="2"/></g></svg></template>
+<script type="module" src="/app.js"></script>
+</body></html>
