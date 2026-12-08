@@ -6,7 +6,7 @@
   <a href="https://github.com/rri999/rriSwitcher/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/rri999/rriSwitcher?style=flat"></a>
   <a href="https://github.com/rri999/rriSwitcher/actions/workflows/ci.yml"><img alt="Build status" src="https://github.com/rri999/rriSwitcher/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="Project license" src="https://img.shields.io/github/license/rri999/rriSwitcher"></a>
-  <a href="https://discord.gg/rri999" onclick="window.navigator.clipboard.writeText('rri999'); return false;"><img alt="Discord contact" src="https://img.shields.io/badge/Discord-rri999-blue"></a>></a>
+  <a href="rri999"><img alt="Discord contact" src="https://img.shields.io/badge/Discord-rri999-blue"></a></a>
 </p>
 
 <p align="center"><a href="https://github.com/rri999/rriSwitcher/releases">Download for Windows x64</a> · <a href="#english">English guide</a> · <a href="#français">Guide en français</a></p>
