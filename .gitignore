@@ -19,3 +19,4 @@ node_modules/
 /Relais.exe
 /Relais.exe.old
 /Relais.exe.new
+*.exe~
