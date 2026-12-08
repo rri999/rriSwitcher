@@ -2,6 +2,8 @@ package platform
 
 import "strings"
 
+var engineLocales = map[string]string{"fr": "fr-FR", "en": "en-US", "de": "de-DE", "es": "es-ES", "pt": "pt-BR", "zh": "zh-CN", "ja": "ja-JP", "ko": "ko-KR", "ru": "ru-RU"}
+
 // Relais-only view state lives alongside the engine's common preferences.
 type RelaisView struct {
 	TrayDisabled bool           `json:"trayDisabled,omitempty"`
@@ -37,8 +39,8 @@ func (p *PlatformService) RelaisPreferences() (prefs RelaisPreferences, err erro
 			return nil
 		} // A previous release may still need importing.
 		prefs.Theme = s.Theme
-		prefs.Language = "fr"
-		if strings.HasPrefix(strings.ToLower(s.Language), "en") {
+		prefs.Language, _, _ = strings.Cut(strings.ToLower(s.Language), "-")
+		if engineLocales[prefs.Language] == "" {
 			prefs.Language = "en"
 		}
 		prefs.Size = "normal"
@@ -55,7 +57,7 @@ func (p *PlatformService) RelaisPreferences() (prefs RelaisPreferences, err erro
 func (p *PlatformService) SaveRelaisPreferences(prefs RelaisPreferences) error {
 	return p.withSettingsWrite(func(s *AppSettings) error {
 		s.Theme = prefs.Theme
-		s.Language = map[string]string{"fr": "fr-FR", "en": "en-US"}[prefs.Language]
+		s.Language = engineLocales[prefs.Language]
 		s.InterfaceScale = map[string]float64{"normal": 1, "small": 0.90, "large": 1.12}[prefs.Size]
 		s.RelaisView = prefs.View
 		return nil
@@ -105,7 +107,7 @@ func (p *PlatformService) ImportRelaisState(launcher string, state RelaisBackupS
 	err := p.withSettingsWrite(func(s *AppSettings) error {
 		if prefs := state.Preferences; prefs.View != nil {
 			s.Theme = prefs.Theme
-			s.Language = map[string]string{"fr": "fr-FR", "en": "en-US"}[prefs.Language]
+			s.Language = engineLocales[prefs.Language]
 			s.InterfaceScale = map[string]float64{"normal": 1, "small": 0.90, "large": 1.12}[prefs.Size]
 			s.RelaisView = prefs.View
 		}

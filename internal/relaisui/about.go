@@ -6,7 +6,7 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
 
-const Version = "3.7.4"
+const Version = "3.8.0"
 
 // UpdateRepository is the GitHub repository ("proprietaire/depot") whose latest
 // release carries rriSwitcher.exe. Leave it empty to turn automatic updates off.

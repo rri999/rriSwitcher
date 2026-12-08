@@ -44,7 +44,7 @@ func (s *Service) Preferences() (Preferences, error) {
 }
 func (s *Service) SavePreferences(p Preferences) error {
 	if (p.Theme != "light" && p.Theme != "dark" && p.Theme != "system" && p.Theme != "oled") ||
-		(p.Language != "fr" && p.Language != "en") || (p.Size != "small" && p.Size != "normal" && p.Size != "large") {
+		!i18n.SupportsLanguage(p.Language) || (p.Size != "small" && p.Size != "normal" && p.Size != "large") {
 		return errors.New("Préférences inconnues.")
 	}
 	if p.View == nil || p.View.AutoLockMinutes < 0 || p.View.AutoLockMinutes > maxAutoLockMinutes {

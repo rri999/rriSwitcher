@@ -363,5 +363,6 @@
   "Windows a refusé l’accès à un fichier de session. Fermez le lanceur puis réessayez ; si le problème persiste, lancez rriSwitcher en tant qu’administrateur.": "Windows denied access to a session file. Close the launcher and try again; if the problem persists, run rriSwitcher as administrator.",
   "La session enregistrée est incomplète. Connectez-vous au compte dans le lanceur, puis utilisez « Reconnecter ».": "The saved session is incomplete. Sign in to the account in the launcher, then use “Reconnect”.",
   "Le lanceur ne s’est pas fermé à temps. Fermez-le vous-même, puis réessayez.": "The launcher did not close in time. Close it yourself, then try again.",
-  "rriSwitcher n’a pas pu lire ou écrire le registre Windows. Relancez rriSwitcher en tant qu’administrateur.": "rriSwitcher could not read or write the Windows registry. Restart rriSwitcher as administrator."
+  "rriSwitcher n’a pas pu lire ou écrire le registre Windows. Relancez rriSwitcher en tant qu’administrateur.": "rriSwitcher could not read or write the Windows registry. Restart rriSwitcher as administrator.",
+  "Ajout de sept langues : allemand, espagnol, portugais du Brésil, chinois simplifié, japonais, coréen et russe.": "Added seven languages: German, Spanish, Brazilian Portuguese, Simplified Chinese, Japanese, Korean and Russian."
 }

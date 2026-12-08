@@ -18,6 +18,7 @@ import (
 	"TcNo-Acc-Switcher/internal/backupkeep"
 	"TcNo-Acc-Switcher/internal/basic"
 	"TcNo-Acc-Switcher/internal/fsutil"
+	"TcNo-Acc-Switcher/internal/i18n"
 	"TcNo-Acc-Switcher/internal/paths"
 	"TcNo-Acc-Switcher/internal/platform"
 	"TcNo-Acc-Switcher/internal/security"
@@ -530,7 +531,7 @@ func sanitizeState(state platform.RelaisBackupState, accounts []basic.AccountLis
 	clean := platform.RelaisBackupState{Appearance: map[string]platform.AccountAppearance{}, Notes: map[string]string{}}
 	if p := state.Preferences; p.View != nil &&
 		(p.Theme == "light" || p.Theme == "dark" || p.Theme == "system" || p.Theme == "oled") &&
-		(p.Language == "fr" || p.Language == "en") && (p.Size == "small" || p.Size == "normal" || p.Size == "large") {
+		i18n.SupportsLanguage(p.Language) && (p.Size == "small" || p.Size == "normal" || p.Size == "large") {
 		clean.Preferences = p
 		if p.View.Sort != "alpha" && p.View.Sort != "recent" && p.View.Sort != "custom" {
 			clean.Preferences.View.Sort = ""

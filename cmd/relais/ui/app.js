@@ -36,7 +36,7 @@ const here=()=>visibleAccounts(accounts,selected);
 const isActiveHere=a=>a.platform===selected && a.active && !a.broken;
 const launcherErrors=new Map();
 let loaded = false, language = "en", sortMode = "alpha";
-const releaseId = "3.7.4";
+
 let preferencesReady = false, writes = Promise.resolve();
 const preferences = {theme:"dark",language:"en",size:"normal",view:{expanded:false,platforms:[],readNotes:"",avatars:{},sort:"alpha"}};
 function persistPreferences(onFailure) {
@@ -360,31 +360,10 @@ const dialogs = {
   restart:["Mise à jour prête","","","Redémarrer maintenant"]
 };
 // [version, date, title, lines] — date empty string when unknown
-const releases = [
-  [releaseId,"7 décembre 2026","Couleurs et icône Windows",["Les pastilles de couleur et l’icône dans la barre des tâches ont été corrigées."]],
-  ["3.7.3","7 décembre 2026","Navigation et animations",["Ouverture des réglages en haut de Général et animations discrètes sur les commandes."]],
-  ["3.7.2","7 décembre 2026","Mode tray et interrupteurs",["Choisissez le comportement de fermeture dans Général. Les options activables utilisent des interrupteurs."]],
-  ["3.7.1","7 décembre 2026","Présentation des comptes Epic",["Liste commune aux deux éditions, sélecteur repositionné et miniatures des thèmes."]],
-  ["3.7.0","7 décembre 2026","Deux versions du lanceur Epic",["Sélectionnez Classique ou Aperçu sur la page Epic Games. Chaque version conserve ses propres comptes."]],
-  ["3.6.2","7 décembre 2026","Compatibilité Epic Games",["rriSwitcher explique quel lanceur utiliser si la session Epic Preview est introuvable."]],
-  ["3.6.1","6 décembre 2026","Enregistrement et fiches",["Aperçu du compte avant enregistrement et actualisation des sessions déjà enregistrées.","Retour à la ligne du compte après modification."]],
-  ["3.6.0","6 décembre 2026","Comptes et préférences",["Filtre et couleurs des étiquettes, recherche étendue.","Suivi de la bascule, thème OLED et gestion du cache."]],
-  ["3.5.0","5 décembre 2026","Mises à jour et couleurs",["Mise à jour automatique depuis GitHub : rriSwitcher propose la nouvelle version, la télécharge, l’installe et redémarre.","Une couleur propre à chaque plateforme et son logo à côté du titre.","Logos de la barre latérale parfaitement centrés."]],
-  ["3.4.1","novembre 2026","Gestion des comptes",["Supprimer un compte depuis sa fiche."]],
-  ["3.4.0","novembre 2026","Steam et Riot Games",["Connexion et bascule depuis les onglets Steam et Riot Games."]],
-  ["3.3.0","novembre 2026","Personnalisation des comptes",["Portrait au choix et dégradé réglable pour chaque compte."]],
-  ["3.2.0","novembre 2026","Interface et démarrage",["Nouvelle interface, en thèmes graphite et ivoire.","Préférences réunies dans le fichier du moteur et démarrage discret dans la zone de notification."]],
-  ["3.1.0","novembre 2026","Comptes et préférences",["Bandeau de détection des nouveaux comptes Epic, avec enregistrement sur confirmation.","Préférences regroupées et accès aux sources de la version installée depuis À propos."]],
-  ["2026.11.29","29 novembre 2026","Apparence et confort",[
-    "Fond opaque et fenêtre ajustée à l’écran au lancement.",
-    "Thème sombre, clair ou système synchronisé avec Windows.",
-    "Accueil illustré, progression des opérations et portraits Epic disponibles localement.",
-    "Réglages en français ou en anglais, trois tailles d’interface et démarrage avec Windows.",
-    "Navigation entre comptes avec les flèches, Début et Fin."]],
-  ["","","Interface précédente",["Barre latérale repliable, icônes centrées, recherche de comptes et croix de fermeture."]]
-];
+const releases = [["3.8.0","2026-12-08","Langue",["Ajout de sept langues : allemand, espagnol, portugais du Brésil, chinois simplifié, japonais, coréen et russe."]]];
+const releaseId = releases[0]?.[0] || "";
 function showReleases() {
-  const unread = preferences.view.readNotes !== releaseId;
+  const unread = Boolean(releaseId) && preferences.view.readNotes !== releaseId;
   $("releases").replaceChildren(...releases.map(([version,date,title,lines])=>{
     const section = el("section","release");
     const label = version ? (date ? version+" · "+dateLabel(date)+" · " : version+" · ") + t(title) : t(title);
@@ -976,9 +955,9 @@ async function start() {
   selected = platforms.includes(railKey(view.lastPlatform)) ? view.lastPlatform : epic;
   setMotion(preferences.view.reduceMotion);
   sortMode = preferences.view.sort; $("sort").value = sortMode;
-  $("notes").classList.toggle("unread",preferences.view.readNotes !== releaseId);
+  $("notes").classList.toggle("unread",Boolean(releaseId) && preferences.view.readNotes !== releaseId);
   const lang = saved.language || localStorage.getItem("relais-lang") || localStorage.getItem("ui-language");
-  await setLanguage(lang==="fr" ? "fr" : "en");
+  await setLanguage(Array.from($("ui-lang").options).some(option => option.value === lang) ? lang : "en");
   applySize(saved.size || localStorage.getItem("relais-scale") || localStorage.getItem("ui-size"));
   await applyTheme(saved.theme || localStorage.getItem("relais-theme"));
   preferencesReady=true;
