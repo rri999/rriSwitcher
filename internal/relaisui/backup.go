@@ -49,6 +49,10 @@ var backupLaunchers = []struct {
 	{"classic", classicEpic, true},
 	{"riot", riot, true},
 	{"steam", "Steam", false},
+	{"battlenet", "Battle.net", true},
+	{"ea", "EA app", true},
+	{"ubisoft", "Ubisoft Connect", true},
+	{"gog", "GOG Galaxy", true},
 }
 
 var errNoAccounts = errors.New("Aucun compte enregistré à sauvegarder.")

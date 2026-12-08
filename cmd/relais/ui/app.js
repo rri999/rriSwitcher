@@ -10,7 +10,8 @@ const lastUsedText = iso => lastUsedAt(iso,language,t);
 const call = (method,...args) => Call.ByName("TcNo-Acc-Switcher/internal/relaisui.Service." + method,...args);
 const epic = "Epic Games";
 const classicEpic="Epic Games (Legacy)";
-const initial = ["Steam",epic,"Riot Games"];
+const extraLaunchers = ["Battle.net","EA app","Ubisoft Connect","GOG Galaxy"];
+const initial = ["Steam",epic,"Riot Games",...extraLaunchers];
 const catalog = {"Steam":"steam-mark.png","Epic Games":"epic-mark.png","Riot Games":"riot-mark.png","Battle.net":"BattleNet.svg","EA app":"EA Desktop.svg","Ubisoft Connect":"Ubisoft.svg","GOG Galaxy":"GOG Galaxy.svg"};
 const fallbackPortraitCount = 3;
 function stored(key,fallback) {

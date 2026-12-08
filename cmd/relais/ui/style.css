@@ -252,7 +252,18 @@ html[data-reduce-motion="true"] *,html[data-reduce-motion="true"] *::before,html
 .tagged-account>.tags{margin-left:3rem}.tagged-account button.tag,#active-tags button.tag{cursor:pointer;min-height:0}#tag-filter{margin:.65rem 0}#guide{max-width:28rem}#guide small{color:var(--muted)}
 
 
-.progress-card{max-width:28rem;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:.9rem;padding:1rem 1.4rem}.progress-card p{color:var(--muted)}
+.progress-card {
+  width:min(24rem,calc(100vw - 2rem)); box-sizing:border-box;
+  background:var(--panel); color:var(--text); border:1px solid var(--line);
+  border-radius:1rem; padding:1.25rem; box-shadow:0 .75rem 3rem #0003;
+}
+.progress-summary {display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:1rem; overflow-wrap:anywhere}
+.progress-summary p {margin:.3rem 0 0; color:var(--muted)}
+.progress-actions {display:flex; justify-content:flex-end; margin-top:1rem; padding-top:.85rem; border-top:1px solid var(--line)}
+.progress-actions:has(button[hidden]) {display:none}
+#switch-cancel {background:var(--panel); color:var(--text); border:1px solid var(--line); padding:.45rem 1rem}
+#switch-cancel:hover:enabled {border-color:var(--text)}
+#switch-cancel:disabled {opacity:.55}
 
 #save-preview{display:grid;gap:.2rem;padding:.75rem 1rem;margin:.75rem 0 1rem;border:1px solid var(--line);border-radius:.7rem;background:var(--canvas)}
 #save-preview small,#save-preview span{color:var(--muted)}#save-preview strong{overflow-wrap:anywhere}

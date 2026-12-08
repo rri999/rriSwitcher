@@ -167,6 +167,198 @@
       },
       "UniqueIdFile": "HKCU\\Software\\Epic Games\\Unreal Engine\\Identifiers:AccountId",
       "UniqueIdMethod": "REGKEY"
+    },
+    "Battle.net": {
+      "Identifiers": [
+        "b",
+        "bnet",
+        "battlenet",
+        "blizzard"
+      ],
+      "ExeLocationDefault": "%ProgramFiles(x86)%\\Battle.net\\Battle.net.exe",
+      "GetPathFromShortcutNamed": "Battle.net",
+      "ExesToEnd": [
+        "Battle.net"
+      ],
+      "PathListToClear": [
+        "JSON_EMPTY_VALUE::%AppData%\\Battle.net\\Battle.net.config::Client.SavedAccountNames"
+      ],
+      "AddNewFilesToClear": [
+        "%LocalAppData%\\Battle.net\\BrowserCaches\\common\\Network\\Cookies",
+        "%LocalAppData%\\Battle.net\\BrowserCaches\\common\\Network\\Cookies-journal",
+        "%LocalAppData%\\Battle.net\\BrowserCaches\\common\\Network\\Cookies-wal",
+        "%LocalAppData%\\Battle.net\\BrowserCaches\\common\\Network\\Cookies-shm"
+      ],
+      "LoginFiles": {
+        "JSON_SELECT_FIRST,::%AppData%\\Battle.net\\Battle.net.config::Client.SavedAccountNames": "email.json"
+      },
+      "AllFilesRequired": true,
+      "ExitBeforeInteract": true,
+      "UniqueIdFile": "%AppData%\\Battle.net\\Battle.net.config::Client.SavedAccountNames",
+      "UniqueIdMethod": "JSON_SELECT_FIRST,",
+      "Extras": {
+        "AuthenticatorProvider": "battlenet",
+        "ClosingMethod": "TaskKill",
+        "BuiltInUsernameFile": "SQLITE:%LocalAppData%\\Battle.net\\CachedData.db|SELECT battle_tag FROM login_cache WHERE account_id_lo = '%BuiltInUserId%'",
+        "BuiltInUserId": "LATEST_MODIFIED_FILE:%LocalAppData%\\Battle.net\\Logs\\battle.net-*.log"
+      }
+    },
+    "EA app": {
+      "Identifiers": [
+        "ea",
+        "eadesktop"
+      ],
+      "ExeLocationDefault": "%ProgramFiles%\\Electronic Arts\\EA Desktop\\EA Desktop\\EADesktop.exe",
+      "GetPathFromShortcutNamed": "EA",
+      "ExesToEnd": [
+        "EADesktop.exe",
+        "EABackgroundService.exe"
+      ],
+      "PathListToClear": [
+        "SAME_AS_LOGIN_FILES"
+      ],
+      "RequiredLoginFiles": [
+        "%LocalAppData%\\Electronic Arts\\EA Desktop\\cookie.ini"
+      ],
+      "LoginFiles": {
+        "%LocalAppData%\\Electronic Arts\\EA Desktop\\": "LocalAppData\\",
+        "%ProgramData%\\EA Desktop\\": "ProgramData\\"
+      },
+      "Extras": {
+        "CachePaths": [
+          "%LocalAppData%\\EADesktop\\QtWebEngine\\Default\\GPUCache",
+          "%LocalAppData%\\EADesktop\\cache\\QtWebEngine\\Default\\Cache",
+          "%LocalAppData%\\EADesktop\\cache\\qmlcache"
+        ],
+        "BackupFolders": {
+          "%LocalAppData%\\Electronic Arts\\EA Desktop\\": "LocalAppData"
+        },
+        "BuiltInUsernameFile": "%LocalAppData%\\Electronic Arts\\EA Desktop\\CEF\\*\\EADesktop\\Default\\Cache\\Cache_Data\\data_*",
+        "BuiltInUsernameFileFallbacks": [
+          "%LocalAppData%\\Electronic Arts\\EA Desktop\\CEF\\BrowserCache\\EADesktop\\Cache\\Cache_Data\\data_*"
+        ],
+        "BuiltInProfileImageFile": "%LocalAppData%\\Electronic Arts\\EA Desktop\\CEF\\*\\EADesktop\\Default\\Cache\\Cache_Data\\data_*",
+        "BuiltInProfileImageFileFallbacks": [
+          "%LocalAppData%\\Electronic Arts\\EA Desktop\\CEF\\BrowserCache\\EADesktop\\Cache\\Cache_Data\\data_*"
+        ],
+        "BuiltInUserId": "%LocalAppData%\\Electronic Arts\\EA Desktop\\user_*.ini",
+        "BackupFileTypesIgnore": [
+          ".log"
+        ]
+      },
+      "ExitBeforeInteract": true,
+      "ExitBeforeSave": true,
+      "UniqueIdFile": "%LocalAppData%\\Electronic Arts\\EA Desktop\\telemetry.ini",
+      "UniqueIdRegex": "=([^\\r\\n]*)"
+    },
+    "Ubisoft Connect": {
+      "Identifiers": [
+        "u",
+        "ubi",
+        "uplay",
+        "ubisoft"
+      ],
+      "ExeLocationDefault": "%ProgramFiles(x86)%\\Ubisoft\\Ubisoft Game launcher\\upc.exe",
+      "GetPathFromShortcutNamed": "Ubisoft Connect",
+      "ExesToEnd": [
+        "upc.exe",
+        "UplayService.exe",
+        "UplayWebCore.exe"
+      ],
+      "PathListToClear": [
+        "SAME_AS_LOGIN_FILES"
+      ],
+      "SwitchFilesToClear": [
+        "REG_DIR::HKLM\\SOFTWARE\\WOW6432Node\\Ubisoft\\Launcher\\Installs\\635:InstallDir::multiexe\\RainbowSix.exe",
+        "REG_DIR::HKLM\\SOFTWARE\\WOW6432Node\\Ubisoft\\Launcher\\Installs\\1842:InstallDir::multiexe\\RainbowSix.exe"
+      ],
+      "LoginFiles": {
+        "%Platform_Folder%\\logs\\launcher_log.txt": "logs\\launcher_log.txt",
+        "%LocalAppData%\\Ubisoft Game Launcher\\ConnectSecureStorage.dat": "ConnectSecureStorage.dat",
+        "%LocalAppData%\\Ubisoft Game Launcher\\settings.yaml": "settings.yaml",
+        "%LocalAppData%\\Ubisoft Game Launcher\\user.vdat": "user.vdat",
+        "%LocalAppData%\\Ubisoft Game Launcher\\user.dat": "user.dat"
+      },
+      "Extras": {
+        "ConfigOverrides": [
+          {
+            "File": "%LocalAppData%\\Ubisoft Game Launcher\\settings.yaml",
+            "Format": "yaml",
+            "Path": "user.closebehavior",
+            "Value": "CloseBehavior_Close"
+          }
+        ],
+        "BuiltInUsernameFile": "%LocalAppData%\\Ubisoft Game Launcher\\cache\\http2\\Default\\Cache\\Cache_Data\\data_*",
+        "BuiltInUsernameFileFallbacks": [
+          "%LocalAppData%\\Ubisoft Game Launcher\\cache\\http2\\Default\\Service Worker\\CacheStorage\\*\\*\\*_0",
+          "%Platform_Folder%\\cache\\http2\\Default\\Cache\\Cache_Data\\data_*"
+        ],
+        "BuiltInUsernameJSONPath": "nameOnPlatform",
+        "BuiltInUsernameJSONMatchPath": "userId",
+        "ProfilePicPath": "https://avatars.ubisoft.com/%UniqueId%/default_256_256.png",
+        "CachePaths": [
+          "%Platform_Folder%\\cache\\achievements",
+          "%Platform_Folder%\\cache\\assets",
+          "%Platform_Folder%\\cache\\download",
+          "%Platform_Folder%\\cache\\http2"
+        ],
+        "BackupFolders": {
+          "%LocalAppData%\\Ubisoft Game Launcher\\settings.yaml": "settings.yaml",
+          "%Platform_Folder%\\savegames\\": "savegames\\"
+        }
+      },
+      "ExitBeforeInteract": true,
+      "UniqueIdFile": "%Platform_Folder%\\logs\\launcher_log.txt",
+      "UniqueIdRegex": "(?s).*User:\\s+([0-9a-fA-F-]{36})"
+    },
+    "GOG Galaxy": {
+      "Identifiers": [
+        "g",
+        "gog",
+        "gog2"
+      ],
+      "ExeLocationDefault": "%ProgramFiles(x86)%\\GOG Galaxy\\GalaxyClient.exe",
+      "GetPathFromShortcutNamed": "GOG GALAXY",
+      "ExesToEnd": [
+        "GalaxyClient.exe",
+        "GOG Galaxy Notifications Renderer.exe",
+        "GalaxyClientService.exe",
+        "GalaxyCommunication.exe"
+      ],
+      "PathListToClear": [
+        "SAME_AS_LOGIN_FILES"
+      ],
+      "LoginFiles": {
+        "%LocalAppData%\\GOG.com\\Galaxy\\Configuration\\config.json": "LocalAppData\\config.json",
+        "REG:HKCU\\Software\\GOG.com\\Galaxy\\settings:username": "userId",
+        "REG:HKCU\\Software\\GOG.com\\Galaxy:refreshToken": "refreshToken",
+        "REG:HKCU\\Software\\GOG.com\\Galaxy\\settings:userId": "UNIQUE_ID",
+        "%ProgramData%\\GOG.com\\Galaxy\\webcache\\common\\Session Storage\\*.log": "ProgramData\\Session Storage\\",
+        "%ProgramData%\\GOG.com\\Galaxy\\webcache\\common\\Cache\\index": "ProgramData\\Cache\\index",
+        "%ProgramData%\\GOG.com\\Galaxy\\webcache\\common\\Cache\\data_*": "ProgramData\\Cache\\",
+        "%ProgramData%\\GOG.com\\Galaxy\\webcache\\common\\Code Cache\\js\\index-dir\\the-real-index": "ProgramData\\Code Cache\\js\\index-dir\\the-real-index",
+        "%ProgramData%\\GOG.com\\Galaxy\\webcache\\common\\GPUCache\\index": "ProgramData\\GPUCache\\index",
+        "%ProgramData%\\GOG.com\\Galaxy\\webcache\\common\\Local Storage\\leveldb": "ProgramData\\Local Storage\\leveldb\\",
+        "%ProgramData%\\GOG.com\\Galaxy\\webcache\\common\\Session Storage\\*.ldb": "ProgramData\\Session Storage\\",
+        "%ProgramData%\\GOG.com\\Galaxy\\webcache\\common\\Cookies": "ProgramData\\Cookies",
+        "%ProgramData%\\GOG.com\\Galaxy\\storage\\etags.db": "ProgramData\\storage\\etags.db",
+        "%ProgramData%\\GOG.com\\Galaxy\\storage\\galaxy-2.0.db*": "ProgramData\\storage\\",
+        "%ProgramData%\\GOG.com\\Galaxy\\config.json": "ProgramData\\config.json"
+      },
+      "ExitBeforeInteract": true,
+      "Extras": {
+        "ProfilePicPath": "%ProgramData%\\GOG.com\\Galaxy\\webcache\\%UniqueId%\\user\\%LARGEST%.jpg",
+        "CachePaths": [
+          "%ProgramFiles(x86)%\\GOG Galaxy\\GPUCache",
+          "%ProgramData%\\GOG.com\\Galaxy\\webcache\\common\\Cache",
+          "%ProgramData%\\GOG.com\\Galaxy\\webcache\\common\\GPUCache"
+        ],
+        "BackupFolders": {
+          "%LocalAppData%\\GOG.com\\Galaxy\\Configuration\\": "Configuration"
+        }
+      },
+      "UniqueIdFile": "HKCU\\Software\\GOG.com\\Galaxy\\settings:userId",
+      "UniqueIdMethod": "REGKEY"
     }
   }
 }

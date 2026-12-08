@@ -22,8 +22,25 @@ import (
 const classicEpic = "Epic Games (Legacy)"
 const riot = "Riot Games"
 
+// extraLaunchers are templated platforms enabled in addition to Steam / Epic / Riot.
+var extraLaunchers = []string{
+	"Battle.net",
+	"EA app",
+	"Ubisoft Connect",
+	"GOG Galaxy",
+}
+
 func supported(key string) bool {
-	return key == classicEpic || key == epic || key == riot || key == "Steam"
+	switch key {
+	case classicEpic, epic, riot, "Steam":
+		return true
+	}
+	for _, k := range extraLaunchers {
+		if k == key {
+			return true
+		}
+	}
+	return false
 }
 func (s *Service) steamRows() ([]Account, error) {
 	root, err := steam.ClientRoot()
@@ -82,7 +99,7 @@ func (s *Service) steamRows() ([]Account, error) {
 	return rows, nil
 }
 func (s *Service) LauncherAction(key, action, id, name string) (string, error) {
-	if key != "Steam" && key != classicEpic && key != riot {
+	if !supported(key) {
 		return "", errors.New("Plateforme indisponible.")
 	}
 	var warning string
@@ -161,7 +178,16 @@ func (s *Service) LauncherAction(key, action, id, name string) (string, error) {
 	return warning, flowerror.Explain(err)
 }
 func (s *Service) LocateLauncher(key string) error {
-	filenames := map[string]string{"Steam": "steam.exe", riot: "RiotClientServices.exe", classicEpic: "EpicGamesLauncher.exe"}
+	filenames := map[string]string{
+		"Steam":           "steam.exe",
+		riot:              "RiotClientServices.exe",
+		classicEpic:       "EpicGamesLauncher.exe",
+		epic:              "EpicGamesLauncher.exe",
+		"Battle.net":      "Battle.net.exe",
+		"EA app":          "EADesktop.exe",
+		"Ubisoft Connect": "upc.exe",
+		"GOG Galaxy":      "GalaxyClient.exe",
+	}
 	expected, ok := filenames[key]
 	if !ok {
 		return errors.New("Plateforme indisponible.")
