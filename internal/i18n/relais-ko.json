@@ -364,5 +364,10 @@
   "La session enregistrée est incomplète. Connectez-vous au compte dans le lanceur, puis utilisez « Reconnecter ».": "저장된 세션이 완료되지 않았습니다. 런처에서 계정에 로그인한 다음 \"다시 연결\"을 사용하세요.",
   "Le lanceur ne s’est pas fermé à temps. Fermez-le vous-même, puis réessayez.": "런처가 제 시간에 닫히지 않았습니다. 직접 닫은 후 다시 시도하세요.",
   "rriSwitcher n’a pas pu lire ou écrire le registre Windows. Relancez rriSwitcher en tant qu’administrateur.": "rriSwitcher가 Windows 레지스트리를 읽거나 쓸 수 없습니다. rriSwitcher를 관리자로 다시 시작합니다.",
-  "Ajout de sept langues : allemand, espagnol, portugais du Brésil, chinois simplifié, japonais, coréen et russe.": "독일어, 스페인어, 브라질 포르투갈어, 중국어 간체, 일본어, 한국어, 러시아어를 추가했습니다."
+  "Ajout de sept langues : allemand, espagnol, portugais du Brésil, chinois simplifié, japonais, coréen et russe.": "독일어, 스페인어, 브라질 포르투갈어, 중국어 간체, 일본어, 한국어, 러시아어를 추가했습니다.",
+  "Nouveaux lanceurs": "새 런처",
+  "Ajout du changement de compte pour Battle.net, EA app, Ubisoft Connect et GOG Galaxy.": "Battle.net, EA app, Ubisoft Connect, GOG Galaxy 계정 전환이 추가되었습니다.",
+  "Ces plateformes apparaissent dans la barre latérale et sont incluses dans les sauvegardes.": "이 플랫폼들은 사이드바에 표시되며 백업에 포함됩니다.",
+  "Localisation manuelle de l’exécutable possible depuis les réglages si le chemin n’est pas détecté.": "경로가 감지되지 않으면 설정에서 실행 파일을 수동으로 지정할 수 있습니다.",
+  "Sur l’écran du premier compte, le logo rriSwitcher apparaît sur fond transparent et suit le thème choisi.": "첫 계정 추가 화면에서 rriSwitcher 로고가 투명한 배경에 표시되며 선택한 테마에 맞춰 바뀝니다."
 }

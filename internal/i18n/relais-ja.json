@@ -364,5 +364,10 @@
   "La session enregistrée est incomplète. Connectez-vous au compte dans le lanceur, puis utilisez « Reconnecter ».": "保存されたセッションは不完全です。ランチャーでアカウントにサインインし、「再接続」を使用します。",
   "Le lanceur ne s’est pas fermé à temps. Fermez-le vous-même, puis réessayez.": "ランチャーが時間内に閉じられませんでした。自分で閉じてから、もう一度試してください。",
   "rriSwitcher n’a pas pu lire ou écrire le registre Windows. Relancez rriSwitcher en tant qu’administrateur.": "rriSwitcher は Windows レジストリの読み取りまたは書き込みができませんでした。 rriSwitcher を管理者として再起動します。",
-  "Ajout de sept langues : allemand, espagnol, portugais du Brésil, chinois simplifié, japonais, coréen et russe.": "ドイツ語、スペイン語、ブラジルポルトガル語、簡体字中国語、日本語、韓国語、ロシア語の7言語を追加しました。"
+  "Ajout de sept langues : allemand, espagnol, portugais du Brésil, chinois simplifié, japonais, coréen et russe.": "ドイツ語、スペイン語、ブラジルポルトガル語、簡体字中国語、日本語、韓国語、ロシア語の7言語を追加しました。",
+  "Nouveaux lanceurs": "新しいランチャー",
+  "Ajout du changement de compte pour Battle.net, EA app, Ubisoft Connect et GOG Galaxy.": "Battle.net、EA app、Ubisoft Connect、GOG Galaxy のアカウント切り替えを追加しました。",
+  "Ces plateformes apparaissent dans la barre latérale et sont incluses dans les sauvegardes.": "これらのプラットフォームはサイドバーに表示され、バックアップにも含まれます。",
+  "Localisation manuelle de l’exécutable possible depuis les réglages si le chemin n’est pas détecté.": "パスが検出されない場合は、設定から実行ファイルを手動で指定できます。",
+  "Sur l’écran du premier compte, le logo rriSwitcher apparaît sur fond transparent et suit le thème choisi.": "最初のアカウントを追加する画面では、rriSwitcher のロゴが透明な背景で表示され、選択したテーマに合わせて変化します。"
 }

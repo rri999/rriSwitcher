@@ -364,5 +364,10 @@
   "La session enregistrée est incomplète. Connectez-vous au compte dans le lanceur, puis utilisez « Reconnecter ».": "The saved session is incomplete. Sign in to the account in the launcher, then use “Reconnect”.",
   "Le lanceur ne s’est pas fermé à temps. Fermez-le vous-même, puis réessayez.": "The launcher did not close in time. Close it yourself, then try again.",
   "rriSwitcher n’a pas pu lire ou écrire le registre Windows. Relancez rriSwitcher en tant qu’administrateur.": "rriSwitcher could not read or write the Windows registry. Restart rriSwitcher as administrator.",
-  "Ajout de sept langues : allemand, espagnol, portugais du Brésil, chinois simplifié, japonais, coréen et russe.": "Added seven languages: German, Spanish, Brazilian Portuguese, Simplified Chinese, Japanese, Korean and Russian."
+  "Ajout de sept langues : allemand, espagnol, portugais du Brésil, chinois simplifié, japonais, coréen et russe.": "Added seven languages: German, Spanish, Brazilian Portuguese, Simplified Chinese, Japanese, Korean and Russian.",
+  "Nouveaux lanceurs": "New launchers",
+  "Ajout du changement de compte pour Battle.net, EA app, Ubisoft Connect et GOG Galaxy.": "Account switching added for Battle.net, EA app, Ubisoft Connect, and GOG Galaxy.",
+  "Ces plateformes apparaissent dans la barre latérale et sont incluses dans les sauvegardes.": "These platforms appear in the sidebar and are included in backups.",
+  "Localisation manuelle de l’exécutable possible depuis les réglages si le chemin n’est pas détecté.": "You can manually locate the executable from settings if the path is not detected.",
+  "Sur l’écran du premier compte, le logo rriSwitcher apparaît sur fond transparent et suit le thème choisi.": "On the first-account screen, the rriSwitcher logo has a transparent background and follows your theme."
 }

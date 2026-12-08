@@ -361,7 +361,15 @@ const dialogs = {
   restart:["Mise à jour prête","","","Redémarrer maintenant"]
 };
 // [version, date, title, lines] — date empty string when unknown
-const releases = [["3.8.0","2026-12-08","Langue",["Ajout de sept langues : allemand, espagnol, portugais du Brésil, chinois simplifié, japonais, coréen et russe."]]];
+const releases = [
+  ["3.9.0","2026-12-08","Nouveaux lanceurs",[
+    "Ajout du changement de compte pour Battle.net, EA app, Ubisoft Connect et GOG Galaxy.",
+    "Ces plateformes apparaissent dans la barre latérale et sont incluses dans les sauvegardes.",
+    "Localisation manuelle de l’exécutable possible depuis les réglages si le chemin n’est pas détecté.",
+    "Sur l’écran du premier compte, le logo rriSwitcher apparaît sur fond transparent et suit le thème choisi."
+  ]],
+  ["3.8.0","2026-12-08","Langue",["Ajout de sept langues : allemand, espagnol, portugais du Brésil, chinois simplifié, japonais, coréen et russe."]]
+];
 const releaseId = releases[0]?.[0] || "";
 function showReleases() {
   const unread = Boolean(releaseId) && preferences.view.readNotes !== releaseId;

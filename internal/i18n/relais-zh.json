@@ -364,5 +364,10 @@
   "La session enregistrée est incomplète. Connectez-vous au compte dans le lanceur, puis utilisez « Reconnecter ».": "保存的会话不完整。在启动器中登录帐户，然后使用“重新连接”。",
   "Le lanceur ne s’est pas fermé à temps. Fermez-le vous-même, puis réessayez.": "发射器没有及时关闭。自己关闭它，然后重试。",
   "rriSwitcher n’a pas pu lire ou écrire le registre Windows. Relancez rriSwitcher en tant qu’administrateur.": "rriSwitcher 无法读取或写入 Windows 注册表。以管理员身份重新启动 rriSwitcher。",
-  "Ajout de sept langues : allemand, espagnol, portugais du Brésil, chinois simplifié, japonais, coréen et russe.": "新增七种语言：德语、西班牙语、巴西葡萄牙语、简体中文、日语、韩语和俄语。"
+  "Ajout de sept langues : allemand, espagnol, portugais du Brésil, chinois simplifié, japonais, coréen et russe.": "新增七种语言：德语、西班牙语、巴西葡萄牙语、简体中文、日语、韩语和俄语。",
+  "Nouveaux lanceurs": "新增启动器",
+  "Ajout du changement de compte pour Battle.net, EA app, Ubisoft Connect et GOG Galaxy.": "新增 Battle.net、EA app、Ubisoft Connect 和 GOG Galaxy 的账号切换功能。",
+  "Ces plateformes apparaissent dans la barre latérale et sont incluses dans les sauvegardes.": "这些平台会显示在侧边栏中，并包含在备份里。",
+  "Localisation manuelle de l’exécutable possible depuis les réglages si le chemin n’est pas détecté.": "如果未检测到路径，可在设置中手动指定可执行文件位置。",
+  "Sur l’écran du premier compte, le logo rriSwitcher apparaît sur fond transparent et suit le thème choisi.": "添加首个账户时，rriSwitcher 标志使用透明背景，并随所选主题变化。"
 }

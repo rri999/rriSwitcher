@@ -364,5 +364,10 @@
   "La session enregistrée est incomplète. Connectez-vous au compte dans le lanceur, puis utilisez « Reconnecter ».": "Die gespeicherte Sitzung ist unvollständig. Melden Sie sich im Launcher bei dem Konto an und verwenden Sie dann „Erneut verbinden“.",
   "Le lanceur ne s’est pas fermé à temps. Fermez-le vous-même, puis réessayez.": "Der Launcher wurde nicht rechtzeitig geschlossen. Schließen Sie es selbst und versuchen Sie es dann erneut.",
   "rriSwitcher n’a pas pu lire ou écrire le registre Windows. Relancez rriSwitcher en tant qu’administrateur.": "rriSwitcher konnte die Windows-Registrierung nicht lesen oder schreiben. Starten Sie rriSwitcher als Administrator neu.",
-  "Ajout de sept langues : allemand, espagnol, portugais du Brésil, chinois simplifié, japonais, coréen et russe.": "Sieben neue Sprachen: Deutsch, Spanisch, brasilianisches Portugiesisch, vereinfachtes Chinesisch, Japanisch, Koreanisch und Russisch."
+  "Ajout de sept langues : allemand, espagnol, portugais du Brésil, chinois simplifié, japonais, coréen et russe.": "Sieben neue Sprachen: Deutsch, Spanisch, brasilianisches Portugiesisch, vereinfachtes Chinesisch, Japanisch, Koreanisch und Russisch.",
+  "Nouveaux lanceurs": "Neue Launcher",
+  "Ajout du changement de compte pour Battle.net, EA app, Ubisoft Connect et GOG Galaxy.": "Kontowechsel für Battle.net, EA App, Ubisoft Connect und GOG Galaxy hinzugefügt.",
+  "Ces plateformes apparaissent dans la barre latérale et sont incluses dans les sauvegardes.": "Diese Plattformen erscheinen in der Seitenleiste und sind in Sicherungen enthalten.",
+  "Localisation manuelle de l’exécutable possible depuis les réglages si le chemin n’est pas détecté.": "Die ausführbare Datei kann in den Einstellungen manuell ausgewählt werden, wenn der Pfad nicht erkannt wird.",
+  "Sur l’écran du premier compte, le logo rriSwitcher apparaît sur fond transparent et suit le thème choisi.": "Beim Hinzufügen des ersten Kontos erscheint das rriSwitcher-Logo auf transparentem Hintergrund und passt sich dem Design an."
 }

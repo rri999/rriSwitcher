@@ -132,7 +132,7 @@ h1{display:flex;align-items:center;gap:.8rem;font-size:2.25rem;font-weight:620;l
 .detected>div{flex:1}.detected #detected-name{font-size:.9rem;color:var(--muted)}
 .empty{padding:1.6rem;color:var(--muted);text-align:center}
 #welcome,.empty-platform{border:1px solid var(--line);background:var(--panel);border-radius:.95rem;padding:2.7rem 1.6rem;text-align:center}
-#welcome img{width:5.4rem;height:5.4rem;border-radius:50%;margin-bottom:.65rem}
+#welcome .welcome-brand{width:5.4rem;height:5.4rem;object-fit:contain;margin-bottom:.65rem;filter:var(--icon-filter)}
 #welcome h2,.empty-platform h2{font-size:1.75rem;letter-spacing:-.04em;font-weight:600}
 #welcome p,.empty-platform p{color:var(--muted);margin:.55rem 0 1.5rem}
 #welcome button{margin:.2rem}
